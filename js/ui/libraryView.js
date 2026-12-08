@@ -1,4 +1,5 @@
 import { state, getAllRecipes, saveState } from '../state.js';
+import { getNormalizedSteps } from '../recipes.js';
 import { escapeHtml } from './utils.js';
 
 let libCat = 'all';
@@ -56,7 +57,10 @@ export function renderLibraryView() {
     }
     if (libTag !== 'all' && r.tag !== libTag) return false;
     if (q) {
-      const hay = `${r.name} ${r.tag} ${r.device} ${(r.ingredients || []).join(' ')} ${r.steps}`.toLowerCase();
+      const stepsText = getNormalizedSteps(r)
+        .map((s) => `${s.title} ${s.detail}`)
+        .join(' ');
+      const hay = `${r.name} ${r.tag} ${r.device} ${(r.ingredients || []).join(' ')} ${(r.portions || []).join(' ')} ${r.steps || ''} ${stepsText} ${r.tips || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -76,6 +80,7 @@ export function renderLibraryView() {
         r.cat === 'food' ? '🍳 氣炸鍋' : r.cat === 'bf' ? '🧊 男朋友凍飲' : '🍵 女朋友茶咖';
       const isFav = Boolean(state.favorites?.[r.id]);
       const isCustom = String(r.id).startsWith('custom_');
+      const stepCount = getNormalizedSteps(r).length;
       const tagClass =
         r.tag === '走甜'
           ? 'badge-green'
@@ -103,11 +108,12 @@ export function renderLibraryView() {
               <span class="badge">蛋白 ${r.protein}g</span>
               <span class="badge">糖 ${r.sugar}g</span>
               ${r.caffeine ? `<span class="badge">☕ ${r.caffeine}mg</span>` : ''}
+              <span class="badge badge-green">📖 ${stepCount}步教學</span>
             </div>
           </div>
           <div class="recipe-card-footer">
             <span class="recipe-ing-preview">${escapeHtml((r.ingredients || []).join(' · '))}</span>
-            <button class="recipe-action-btn" type="button" data-action="open-detail" data-id="${escapeHtml(r.id)}">睇食譜 / 排入</button>
+            <button class="recipe-action-btn" type="button" data-action="open-detail" data-id="${escapeHtml(r.id)}">逐步教學 / 排入</button>
           </div>
         </article>
       `;

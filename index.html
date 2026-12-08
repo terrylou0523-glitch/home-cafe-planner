@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="香港情侶專用每週健康早餐與咖啡特調規劃 App（無蝦安心版）" />
+  <meta name="description" content="香港情侶專用每週健康早餐與咖啡特調規劃 App（無蝦・無蕃茄安心版）" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Home Café" />
@@ -36,7 +36,7 @@
           <h1>Home Café Planner</h1>
           <p>
             <span class="safe-dot" aria-hidden="true"></span>
-            無蝦安心版 · De'Longhi × 小米氣炸鍋
+            無蝦・無蕃茄安心版 · De'Longhi × 小米氣炸鍋
           </p>
         </div>
       </div>
@@ -103,7 +103,7 @@
       <section id="view-shopping" class="view-section" aria-label="智能分流採購清單">
         <div class="section-banner">
           <div class="section-banner-copy">
-            <strong>🛒 智能分流採購清單（100% 無蝦）</strong>
+            <strong>🛒 智能分流採購清單（100% 無蝦・無蕃茄）</strong>
             <p id="shopping-summary-sub">按本週餐單自動合併份量，撳「屋企已有」剔走現有存貨</p>
           </div>
           <div class="section-banner-actions">
@@ -146,7 +146,7 @@
         <div class="section-banner">
           <div class="section-banner-copy">
             <strong>❤️ 雙人健康與防敏儀表板</strong>
-            <p>🛡️ 已鎖定 100% 無蝦過濾 · 兩位均含咖啡因 · 女朋友鎖定走甜或微甜 (≤5g)</p>
+            <p>🛡️ 已鎖定 100% 無蝦・無蕃茄過濾 · 兩位均含咖啡因 · 女朋友鎖定走甜或微甜 (≤5g)</p>
           </div>
           <div class="section-banner-actions">
             <label class="switch-pill" for="lite-swap-checkbox-2">
@@ -160,7 +160,7 @@
         <div class="health-grid" id="health-dashboard"></div>
       </section>
 
-      <!-- VIEW 4: RECIPE LIBRARY (60+ RECIPES) -->
+      <!-- VIEW 4: RECIPE LIBRARY (90+ RECIPES) -->
       <section id="view-library" class="view-section" aria-label="食譜庫">
         <div class="library-controls">
           <div class="search-row">
@@ -174,10 +174,10 @@
 
           <div class="filter-rail-wrap">
             <div class="chip-group chip-rail" id="lib-cat-group" role="group" aria-label="食譜分類">
-              <button class="chip active" type="button" data-cat="all">全部 (60)</button>
-              <button class="chip" type="button" data-cat="food">🍳 氣炸鍋早餐 (20)</button>
-              <button class="chip" type="button" data-cat="bf">🧊 男朋友全凍飲 (20)</button>
-              <button class="chip" type="button" data-cat="gf">🍵 女朋友茶咖 (20)</button>
+              <button class="chip active" type="button" data-cat="all">全部 (90)</button>
+              <button class="chip" type="button" data-cat="food">🍳 氣炸鍋早餐 (30)</button>
+              <button class="chip" type="button" data-cat="bf">🧊 男朋友全凍飲 (30)</button>
+              <button class="chip" type="button" data-cat="gf">🍵 女朋友茶咖 (30)</button>
               <button class="chip" type="button" data-cat="fav">❤️ 收藏</button>
             </div>
           </div>
@@ -375,9 +375,9 @@
         <div class="full">
           <label for="new-cat">類別</label>
           <select id="new-cat" required>
-            <option value="food">🍳 小米氣炸鍋早餐（雙人份・≤10分鐘・無蝦）</option>
-            <option value="bf">🧊 男朋友全凍飲（含咖啡因・無酒精・無蝦）</option>
-            <option value="gf">🍵 女朋友抹茶／茶咖（走甜0g或微甜≤5g・含咖啡因）</option>
+            <option value="food">🍳 小米氣炸鍋早餐（雙人份・≤10分鐘・無蝦無蕃茄）</option>
+            <option value="bf">🧊 男朋友全凍飲（含咖啡因・無酒精・無蝦無蕃茄）</option>
+            <option value="gf">🍵 女朋友抹茶／茶咖（走甜0g或微甜≤5g・含咖啡因・無蕃茄）</option>
           </select>
         </div>
         <div id="custom-rule-hint" class="full rule-hint-banner"></div>
@@ -417,12 +417,12 @@
           </label>
         </div>
         <div class="full">
-          <label for="new-ingredients">材料（逗號分隔，自動加入採購清單，嚴禁蝦類）</label>
+          <label for="new-ingredients">材料（逗號分隔，自動加入採購清單，嚴禁蝦類及蕃茄）</label>
           <input type="text" id="new-ingredients" placeholder="例如：原味貝果, 煙三文魚, 雞蛋" required />
         </div>
         <div class="full">
-          <label for="new-steps">做法說明</label>
-          <textarea id="new-steps" rows="3" placeholder="輸入製作步驟（抹茶粉／朱古力醬／汽水只可於杯內混合）..." required></textarea>
+          <label for="new-steps">逐步做法說明</label>
+          <textarea id="new-steps" rows="4" placeholder="每行輸入一個步驟，系統會自動編成逐步教學清單（抹茶粉／朱古力醬／汽水只可於杯內混合）..." required></textarea>
         </div>
         <div id="custom-validation-error" class="full validation-error" hidden></div>
         <div class="full" style="margin-top:4px;">

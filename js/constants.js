@@ -13,7 +13,9 @@ export const ALL_DAYS = [
 
 export const SHRIMP_REGEX = /蝦|虾|shrimp|prawn|ebi|scampi|krill|langoustine|櫻花蝦|蝦米|蝦仁|蝦醬|蝦膏|鮮蝦|海蝦|明蝦|虎蝦|河蝦|基圍蝦|大頭蝦/i;
 
-export const ALCOHOL_REGEX = /酒精|朗姆|威士忌|伏特加|琴酒|白蘭地|百利甜|利口酒|紅酒|白酒|啤酒|清酒|梅酒|燒酒|rum|vodka|whisky|whiskey|gin|brandy|baileys|liqueur|kahlua|amaretto|alcohol|wine|beer|sake/i;
+export const ALCOHOL_REGEX = /酒精|朗姆|威士忌|伏特加|琴酒|白蘭地|百利甜|利口酒|紅酒|白酒|啤酒|清酒|梅酒|燒酒|\b(?:rum|vodka|whisky|whiskey|gin|brandy|baileys|liqueur|kahlua|amaretto|alcohol|wine|beer|sake)\b/i;
+
+export const TOMATO_REGEX = /番茄|蕃茄|車厘茄|小番茄|大番茄|牛番茄|茄汁|茄膏|茄醬|西紅柿|聖女果|tomato|ketchup|marinara|passata|salsa/i;
 
 export function containsShrimp(text) {
   return SHRIMP_REGEX.test(String(text || ''));
@@ -23,7 +25,11 @@ export function containsAlcohol(text) {
   return ALCOHOL_REGEX.test(String(text || ''));
 }
 
-// Shopping metadata mapping (100% Shrimp-Free, split into Batch 1 HKTVmall & Batch 2 Local Supermarket/Bakery)
+export function containsTomato(text) {
+  return TOMATO_REGEX.test(String(text || ''));
+}
+
+// Shopping metadata mapping (100% Shrimp-Free & Tomato-Free, split into Batch 1 HKTVmall & Batch 2 Local Supermarket/Bakery)
 export const INGREDIENT_META = {
   // Batch 1: HKTVmall (Order 2–3 days before) — Pantry staples + frozen + dry goods
   'illy 中焙咖啡豆': { store: 'hktv', qty: '1 罐 (250g)', defaultPantry: true, fresh: false },
@@ -53,6 +59,12 @@ export const INGREDIENT_META = {
   '紫菜碎': { store: 'hktv', qty: '1 包', defaultPantry: false, fresh: false },
   '紫菜': { store: 'hktv', qty: '1 細包', defaultPantry: false, fresh: false },
   '大粒冰塊': { store: 'hktv', qty: '矽膠冰格自製', defaultPantry: true, fresh: false },
+  '蜂蜜芥末醬': { store: 'hktv', qty: '1 支', defaultPantry: false, fresh: false },
+  '日式照燒汁': { store: 'hktv', qty: '1 支', defaultPantry: false, fresh: false },
+  '玉桂粉': { store: 'hktv', qty: '1 小樽', defaultPantry: false, fresh: false },
+  '低糖紅豆蓉': { store: 'hktv', qty: '1 包', defaultPantry: false, fresh: false },
+  '無糖薄荷糖漿': { store: 'hktv', qty: '1 支', defaultPantry: false, fresh: false },
+  '焦糖糖漿': { store: 'hktv', qty: '1 支', defaultPantry: false, fresh: false },
 
   // Batch 2: Local Supermarket / Bakery (Night before) — Fresh dairy, bread, protein, produce, canned fizz
   '全脂鮮奶': { store: 'super', qty: '1 盒 (946ml)', defaultPantry: false, fresh: true },
@@ -77,7 +89,10 @@ export const INGREDIENT_META = {
   '香蕉': { store: 'super', qty: '2 隻', defaultPantry: false, fresh: true },
   '鮮蘑菇': { store: 'super', qty: '1 細盒', defaultPantry: false, fresh: true },
   '嫩菠菜': { store: 'super', qty: '1 細包', defaultPantry: false, fresh: true },
-  '車厘茄': { store: 'super', qty: '1 細盒', defaultPantry: false, fresh: true },
+  '意式青醬': { store: 'super', qty: '1 細樽', defaultPantry: false, fresh: true },
+  '忌廉芝士': { store: 'super', qty: '1 盒 (150g)', defaultPantry: false, fresh: true },
+  '鮮青蔥': { store: 'super', qty: '1 細扎', defaultPantry: false, fresh: true },
+  '蘋果': { store: 'super', qty: '1–2 個', defaultPantry: false, fresh: true },
   '排裝黑朱古力': { store: 'super', qty: '1 排 (85%)', defaultPantry: false, fresh: false },
   '白桃味氣泡水': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
   '無糖白桃氣泡水': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
@@ -88,8 +103,11 @@ export const INGREDIENT_META = {
   '無糖雪碧': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
   '可樂': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
   '無糖可樂': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
+  '薑汁汽水': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
+  '無糖薑汁汽水': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
   '湯力水': { store: 'super', qty: '2 罐', defaultPantry: false, fresh: false },
   '100% 鮮橙汁': { store: 'super', qty: '1 細盒', defaultPantry: false, fresh: true },
+  '100% 菠蘿汁': { store: 'super', qty: '1 細盒', defaultPantry: false, fresh: true },
   '100% 純椰青水': { store: 'super', qty: '1 支', defaultPantry: false, fresh: true },
   '無糖豆漿': { store: 'super', qty: '1 盒', defaultPantry: false, fresh: true },
   '水浸吞拿魚': { store: 'super', qty: '1 細罐', defaultPantry: false, fresh: false },

@@ -1,4 +1,4 @@
-import { INGREDIENT_META, containsShrimp } from './constants.js';
+import { INGREDIENT_META, containsShrimp, containsTomato } from './constants.js';
 import { getEffectiveRecipe } from './recipes.js';
 import { getRecipeById } from './state.js';
 
@@ -18,7 +18,7 @@ export function aggregateShopping(targetState) {
       if (!raw) return;
       const effective = getEffectiveRecipe(raw, targetState.liteSwap);
       (effective.ingredients || []).forEach((item) => {
-        if (!containsShrimp(item)) {
+        if (!containsShrimp(item) && !containsTomato(item)) {
           counts[item] = (counts[item] || 0) + 1;
         }
       });
@@ -75,7 +75,7 @@ export function formatShoppingCopyText(targetState) {
   const hList = filterNeed(hktv);
   const sList = filterNeed(superMkt);
 
-  let txt = `🛒 Home Café 本週採購清單（${(targetState.activeDays || []).length}日雙人早餐 · 無蝦安心版）\n\n`;
+  let txt = `🛒 Home Café 本週採購清單（${(targetState.activeDays || []).length}日雙人早餐 · 無蝦無蕃茄安心版）\n\n`;
   txt += `📦 批次一：HKTVmall 網購（提前 2–3 日）\n`;
   txt += hList.length
     ? hList.map((i) => `- [ ] ${i.name} (${i.qty} · 用${i.uses}次)`).join('\n')

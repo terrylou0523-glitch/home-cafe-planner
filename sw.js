@@ -1,4 +1,4 @@
-const CACHE_NAME = 'home-cafe-v3-1';
+const CACHE_NAME = 'home-cafe-v4-0';
 
 const PRECACHE_ASSETS = [
   './',
@@ -11,6 +11,9 @@ const PRECACHE_ASSETS = [
   './js/app.js',
   './js/constants.js',
   './js/recipes.js',
+  './js/recipes/food.js',
+  './js/recipes/bf.js',
+  './js/recipes/gf.js',
   './js/state.js',
   './js/planner.js',
   './js/shopping.js',

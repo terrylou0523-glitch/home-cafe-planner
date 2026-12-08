@@ -3,7 +3,8 @@ import {
   INGREDIENT_META,
   DIET_MODE_LABELS,
   GF_SWEET_LABELS,
-  containsShrimp
+  containsShrimp,
+  containsTomato
 } from './constants.js';
 import { sanitizeState, buildDefaultPantry } from './state.js';
 
@@ -59,7 +60,7 @@ function packCompactState(src) {
   allPantryKeys.forEach((k) => {
     const defVal = Boolean(defaultPantry[k]);
     const curVal = Boolean(src.pantryItems?.[k]);
-    if (curVal !== defVal && !containsShrimp(k)) {
+    if (curVal !== defVal && !containsShrimp(k) && !containsTomato(k)) {
       pantryDelta[k] = curVal ? 1 : 0;
     }
   });
@@ -73,7 +74,7 @@ function packCompactState(src) {
   });
 
   const checkedList = Object.keys(src.checkedItems || {}).filter(
-    (k) => src.checkedItems[k] && !containsShrimp(k)
+    (k) => src.checkedItems[k] && !containsShrimp(k) && !containsTomato(k)
   );
   const favList = Object.keys(src.favorites || {}).filter((k) => src.favorites[k]);
 
@@ -89,7 +90,10 @@ function packCompactState(src) {
     f: favList,
     t: src.targets,
     cr: (src.customRecipes || []).filter(
-      (r) => !containsShrimp(r.name) && !(r.ingredients || []).some(containsShrimp)
+      (r) =>
+        !containsShrimp(r.name) &&
+        !containsTomato(r.name) &&
+        !(r.ingredients || []).some((i) => containsShrimp(i) || containsTomato(i))
     )
   };
 }
@@ -98,7 +102,7 @@ function unpackCompactState(compact) {
   const pantryItems = buildDefaultPantry();
   if (compact.pd && typeof compact.pd === 'object') {
     Object.entries(compact.pd).forEach(([k, val]) => {
-      if (containsShrimp(k)) return;
+      if (containsShrimp(k) || containsTomato(k)) return;
       if (val) pantryItems[k] = true;
       else delete pantryItems[k];
     });
@@ -120,7 +124,7 @@ function unpackCompactState(compact) {
 
   const checkedItems = {};
   (compact.c || []).forEach((k) => {
-    if (!containsShrimp(k)) checkedItems[k] = true;
+    if (!containsShrimp(k) && !containsTomato(k)) checkedItems[k] = true;
   });
 
   const favorites = {};
@@ -244,7 +248,7 @@ export function buildWhatsAppShareUrl(shareUrl, targetState) {
   const days = (targetState.activeDays || []).length;
   const diet = DIET_MODE_LABELS[targetState.dietMode] || '均衡日常';
   const msg =
-    `☕ 我整好咗我哋今個禮拜 ${days} 日 Home Café 早餐餐單（${diet} · 100% 無蝦）！\n` +
+    `☕ 我整好咗我哋今個禮拜 ${days} 日 Home Café 早餐餐單（${diet} · 100% 無蝦無蕃茄）！\n` +
     `撳下面條連結就會自動同步落你部手機：\n${shareUrl}`;
   return `https://wa.me/?text=${encodeURIComponent(msg)}`;
 }

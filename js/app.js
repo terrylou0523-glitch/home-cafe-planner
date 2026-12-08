@@ -100,7 +100,7 @@ function bindEvents() {
   document.getElementById('btn-generate-blind')?.addEventListener('click', () => {
     generateWeeklyPlan(true);
     renderAll();
-    showToast('✨ 已開啟純隨機盲盒餐單（100% 無蝦）！');
+    showToast('✨ 已開啟純隨機盲盒餐單（100% 無蝦・無蕃茄）！');
   });
 
   document.getElementById('diet-mode-group')?.addEventListener('click', (e) => {
@@ -231,12 +231,32 @@ function bindEvents() {
     }
   });
 
+  const handleToggleTutorialStep = (btn) => {
+    const checked = !btn.classList.contains('checked');
+    btn.classList.toggle('checked', checked);
+    btn.setAttribute('aria-pressed', String(checked));
+    const numEl = btn.querySelector('.tutorial-step-num');
+    if (numEl) {
+      numEl.textContent = checked ? '✓' : (btn.dataset.stepNum || '');
+    }
+    const list = btn.closest('.tutorial-step-list');
+    const scope = list?.closest('.tutorial-box, .sync-guide-details');
+    const progressEl = scope?.querySelector('[data-step-progress]');
+    if (list && progressEl) {
+      const total = list.querySelectorAll('.tutorial-step').length;
+      const done = list.querySelectorAll('.tutorial-step.checked').length;
+      progressEl.textContent = `${done} / ${total} 步`;
+    }
+  };
+
   // Recipe Detail Modal Delegation
   document.getElementById('detail-body')?.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
     if (!el) return;
     const action = el.dataset.action;
-    if (action === 'assign-day') {
+    if (action === 'toggle-tutorial-step') {
+      handleToggleTutorialStep(el);
+    } else if (action === 'assign-day') {
       assignRecipeToDay(el.dataset.id, el.dataset.day);
     } else if (action === 'edit-custom') {
       const recipe = getRecipeById(el.dataset.id);
@@ -245,6 +265,12 @@ function bindEvents() {
     } else if (action === 'delete-custom') {
       handleDeleteCustomRecipe(el.dataset.id, () => renderAll());
     }
+  });
+
+  // Sync Modal Expandable Tutorial Delegation
+  document.getElementById('sync-steps-container')?.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action="toggle-tutorial-step"]');
+    if (el) handleToggleTutorialStep(el);
   });
 
   // Timer Modal & Mini Bar

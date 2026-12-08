@@ -5,7 +5,8 @@ import {
   INGREDIENT_META,
   DEFAULT_TARGETS,
   containsShrimp,
-  containsAlcohol
+  containsAlcohol,
+  containsTomato
 } from './constants.js';
 import { BASE_RECIPES, getEffectiveRecipe } from './recipes.js';
 
@@ -53,9 +54,12 @@ export function isValidCustomRecipe(recipe) {
     recipe.tag,
     recipe.device,
     recipe.steps,
+    recipe.tips,
+    ...(recipe.portions || []),
+    ...(recipe.detailedSteps || []).flatMap((s) => [s?.title, s?.detail]),
     ...(recipe.ingredients || [])
   ];
-  if (textFields.some(containsShrimp)) return false;
+  if (textFields.some(containsShrimp) || textFields.some(containsTomato)) return false;
 
   if (recipe.cat === 'bf') {
     if (textFields.some(containsAlcohol)) return false;
@@ -106,14 +110,14 @@ export function sanitizeState(raw, fallbackPantry = false) {
   const checkedItems = {};
   if (raw.checkedItems && typeof raw.checkedItems === 'object') {
     Object.entries(raw.checkedItems).forEach(([k, v]) => {
-      if (v && !containsShrimp(k)) checkedItems[k] = true;
+      if (v && !containsShrimp(k) && !containsTomato(k)) checkedItems[k] = true;
     });
   }
 
   let pantryItems = {};
   if (raw.pantryItems && typeof raw.pantryItems === 'object') {
     Object.entries(raw.pantryItems).forEach(([k, v]) => {
-      if (v && !containsShrimp(k)) pantryItems[k] = true;
+      if (v && !containsShrimp(k) && !containsTomato(k)) pantryItems[k] = true;
     });
   } else if (fallbackPantry) {
     pantryItems = buildDefaultPantry();
@@ -141,6 +145,10 @@ export function sanitizeState(raw, fallbackPantry = false) {
     }
   };
 
+  const baseFoods = BASE_RECIPES.filter((r) => r.cat === 'food');
+  const baseBfs = BASE_RECIPES.filter((r) => r.cat === 'bf');
+  const baseGfs = BASE_RECIPES.filter((r) => r.cat === 'gf');
+
   const allAllowed = [...BASE_RECIPES, ...customRecipes];
   const foodIds = new Set(allAllowed.filter((r) => r.cat === 'food').map((r) => r.id));
   const bfIds = new Set(allAllowed.filter((r) => r.cat === 'bf').map((r) => r.id));
@@ -151,9 +159,9 @@ export function sanitizeState(raw, fallbackPantry = false) {
     ALL_DAYS.forEach((d, idx) => {
       const slot = raw.plan[d.key];
       if (!slot || typeof slot !== 'object') return;
-      const foodId = foodIds.has(slot.foodId) ? slot.foodId : BASE_RECIPES[idx % 20].id;
-      const bfId = bfIds.has(slot.bfId) ? slot.bfId : BASE_RECIPES[20 + (idx % 20)].id;
-      const gfId = gfIds.has(slot.gfId) ? slot.gfId : BASE_RECIPES[40 + (idx % 20)].id;
+      const foodId = foodIds.has(slot.foodId) ? slot.foodId : baseFoods[idx % baseFoods.length].id;
+      const bfId = bfIds.has(slot.bfId) ? slot.bfId : baseBfs[idx % baseBfs.length].id;
+      const gfId = gfIds.has(slot.gfId) ? slot.gfId : baseGfs[idx % baseGfs.length].id;
       const gfRecipe = allAllowed.find((r) => r.id === gfId);
       const gfTemp = gfRecipe?.supportsTemp
         ? (slot.gfTemp === 'hot' ? 'hot' : 'iced')

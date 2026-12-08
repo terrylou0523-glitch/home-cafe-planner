@@ -93,7 +93,7 @@ export function renderHealthView() {
   const container = document.getElementById('health-dashboard');
   if (!container) return;
   container.innerHTML =
-    buildPersonCard('bf', '👦 男朋友（全凍飲・無蝦）', bfSum) +
+    buildPersonCard('bf', '👦 男朋友（全凍飲・無蝦無蕃茄）', bfSum) +
     buildPersonCard('gf', '👧 女朋友（走甜／微甜茶咖）', gfSum);
 }
 

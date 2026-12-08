@@ -1,4 +1,4 @@
-# Home Café Planner ☕（無蝦安心版）
+# Home Café Planner ☕（無蝦・無蕃茄安心版）
 
 香港情侶專用 **每週健康早餐與咖啡特調規劃 PWA** — 結合 **De'Longhi Magnifica Duo 全自動咖啡機** 同 **小米氣炸鍋**，平日 10 分鐘同步出餐，並提供雙人獨立營養追蹤、HKTVmall／本地超市分流採購清單，以及免註冊一撳 WhatsApp / QR Code 雙人同步。
 
@@ -22,12 +22,16 @@ home-cafe-planner/
 ├── css/
 │   ├── tokens.css                # Material 3 Expressive 暖調設計變數
 │   ├── base.css                  # 版面骨架、Safe Area、浮動導航列與迷你計時器
-│   ├── components.css            # 控制器、膠囊開關、底部彈窗、圓環計時器與 QR 框
+│   ├── components.css            # 控制器、膠囊開關、底部彈窗、圓環計時器與逐步教學卡
 │   └── views.css                 # 四大分頁格線與卡片樣式
 └── js/
     ├── app.js                    # 啟動入口、Service Worker 註冊與事件委派
-    ├── constants.js              # 香港食材分流資料、防敏／無酒精正則規則
-    ├── recipes.js                # 60 款內置食譜庫與輕盈低糖替換映射
+    ├── constants.js              # 香港食材分流資料、防敏（無蝦）／無蕃茄／無酒精正則規則
+    ├── recipes.js                # 90 款內置食譜庫組裝、輕盈低糖替換與逐步教學正規化
+    ├── recipes/
+    │   ├── food.js               # 30 款小米氣炸鍋早餐（附精準份量＋逐步教學＋貼士）
+    │   ├── bf.js                 # 30 款男朋友全凍飲特調（附精準份量＋逐步教學＋貼士）
+    │   └── gf.js                 # 30 款女朋友走甜／微甜茶咖（附精準份量＋逐步教學＋貼士）
     ├── state.js                  # LocalStorage 狀態管理（支援 v3 自動遷移）
     ├── planner.js                # 智能減廢排程演算法（共用新鮮食材優先）
     ├── shopping.js               # 批次一／批次二自動分流採購清單
@@ -39,8 +43,8 @@ home-cafe-planner/
         ├── plannerView.js        # 每週餐單介面
         ├── shoppingView.js       # 採購清單介面
         ├── healthView.js         # 雙人健康儀表板
-        ├── libraryView.js        # 60 款食譜庫搜尋與篩選
-        └── modals.js             # 10 分鐘同步、詳情、新增／編輯食譜及雙人同步彈窗
+        ├── libraryView.js        # 90 款食譜庫搜尋與篩選
+        └── modals.js             # 10 分鐘同步、逐步教學詳情、新增／編輯食譜及雙人同步彈窗
 ```
 
 ---

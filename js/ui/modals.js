@@ -1,4 +1,5 @@
-import { ALL_DAYS, containsShrimp, containsAlcohol } from '../constants.js';
+import { ALL_DAYS, containsShrimp, containsAlcohol, containsTomato } from '../constants.js';
+import { getNormalizedSteps } from '../recipes.js';
 import {
   state,
   getRecipeById,
@@ -25,6 +26,46 @@ import { renderQRSvg } from '../qrcode.js';
 import { escapeHtml, openModal, closeModal, showToast } from './utils.js';
 
 const RING_CIRCUMFERENCE = 2 * Math.PI * 52; // ~326.73
+
+function renderPortionsMarkup(recipe) {
+  const list = Array.isArray(recipe.portions) && recipe.portions.length > 0
+    ? recipe.portions
+    : (recipe.ingredients || []);
+  return `
+    <ul class="portion-list">
+      ${list.map((item) => `<li class="portion-chip">${escapeHtml(item)}</li>`).join('')}
+    </ul>
+  `;
+}
+
+function renderInteractiveStepsMarkup(steps) {
+  return `
+    <div class="tutorial-step-list">
+      ${steps
+        .map(
+          (step, idx) => `
+          <button
+            class="tutorial-step"
+            type="button"
+            data-action="toggle-tutorial-step"
+            data-step-num="${idx + 1}"
+            aria-pressed="false"
+          >
+            <span class="tutorial-step-num num" aria-hidden="true">${idx + 1}</span>
+            <div class="tutorial-step-body">
+              <div class="tutorial-step-head">
+                <span class="tutorial-step-title">${escapeHtml(step.title)}</span>
+                ${step.time ? `<span class="tutorial-step-time num">${escapeHtml(step.time)}</span>` : ''}
+              </div>
+              <p class="tutorial-step-detail">${escapeHtml(step.detail)}</p>
+            </div>
+          </button>
+        `
+        )
+        .join('')}
+    </div>
+  `;
+}
 
 let pendingIncomingSync = null;
 let currentShareToken = '';
@@ -187,19 +228,59 @@ export function openSyncModal(dayKey) {
     }
   ];
 
-  document.getElementById('sync-steps-container').innerHTML = steps
-    .map(
-      (s) => `
-      <div class="step-item">
-        <span class="step-time num">${escapeHtml(s.time)}</span>
-        <div>
-          <strong style="font-size:13.5px;display:block;margin-bottom:2px;">${escapeHtml(s.title)}</strong>
-          <span style="font-size:12px;color:var(--text-sub);line-height:1.45;">${s.desc}</span>
+  const buildSyncGuideSection = (recipe, titlePrefix, openByDefault = false) => {
+    const guideSteps = getNormalizedSteps(recipe);
+    return `
+      <details class="sync-guide-details" ${openByDefault ? 'open' : ''}>
+        <summary class="sync-guide-summary">
+          <span>${titlePrefix}：${escapeHtml(recipe.name)}</span>
+          <span class="badge badge-green num" data-step-progress>0 / ${guideSteps.length} 步</span>
+        </summary>
+        <div class="sync-guide-body">
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-sub);">🧾 份量預備：</div>
+          ${renderPortionsMarkup(recipe)}
+          ${
+            recipe.isSwapped && recipe.swapNotes?.length
+              ? `<div class="swap-callout">⚡ 輕盈替換已生效：${escapeHtml(recipe.swapNotes.join(' · '))}</div>`
+              : ''
+          }
+          <div style="font-size:11.5px;font-weight:700;color:var(--text-sub);margin-top:2px;">👩‍🍳 詳細步驟（撳步驟可打剔）：</div>
+          ${renderInteractiveStepsMarkup(guideSteps)}
+          ${
+            recipe.tips
+              ? `<div class="tutorial-tip-box" style="margin-bottom:0;"><strong>💡 小貼士</strong>${escapeHtml(recipe.tips)}</div>`
+              : ''
+          }
         </div>
-      </div>
+      </details>
+    `;
+  };
+
+  document.getElementById('sync-steps-container').innerHTML =
+    steps
+      .map(
+        (s) => `
+        <div class="step-item">
+          <span class="step-time num">${escapeHtml(s.time)}</span>
+          <div>
+            <strong style="font-size:13.5px;display:block;margin-bottom:2px;">${escapeHtml(s.title)}</strong>
+            <span style="font-size:12px;color:var(--text-sub);line-height:1.45;">${s.desc}</span>
+          </div>
+        </div>
+      `
+      )
+      .join('') +
     `
-    )
-    .join('');
+      <div class="sync-guide-group">
+        <div class="sync-guide-heading">
+          <span>📖 今日逐款詳細份量與步驟教學</span>
+          <span class="tutorial-hint">展開即可跟住做＋打剔</span>
+        </div>
+        ${buildSyncGuideSection(food, '🍳 主食逐步做法', true)}
+        ${buildSyncGuideSection(bf, '🧊 男朋友凍飲逐步做法', false)}
+        ${buildSyncGuideSection(gf, `🍵 女朋友飲品逐步做法 (${slot.gfTemp === 'hot' ? '熱飲' : '凍飲'})`, false)}
+      </div>
+    `;
 
   renderTimerUI(getTimerSnapshot());
   openModal('sync-modal');
@@ -209,6 +290,7 @@ export function openRecipeDetailModal(id, onAfterAction) {
   const raw = getRecipeById(id);
   const r = getEffectiveItem(raw);
   const isCustom = String(r.id).startsWith('custom_');
+  const stepsList = getNormalizedSteps(r);
 
   document.getElementById('detail-title').textContent = r.name;
 
@@ -223,6 +305,8 @@ export function openRecipeDetailModal(id, onAfterAction) {
   if (r.needsWhisk) equipHints.push('用迷你電動攪拌棒於杯內打勻茶粉');
   if (r.usesMilkCarafe) equipHints.push('用完奶壺即按 Clean');
 
+  const portionScope = r.cat === 'food' ? '2人份建議量' : '1杯建議量';
+
   document.getElementById('detail-body').innerHTML = `
     <div class="badge-row num" style="margin-bottom:12px;">
       <span class="badge badge-green">${escapeHtml(r.tag)}</span>
@@ -234,22 +318,42 @@ export function openRecipeDetailModal(id, onAfterAction) {
       ${r.caffeine ? `<span class="badge">☕ ${r.caffeine}mg</span>` : ''}
     </div>
 
-    <div style="background:var(--bg-container-low);padding:12px 14px;border-radius:16px;margin-bottom:10px;">
-      <strong style="font-size:13px;">🧾 所需食材（100% 無蝦安心配方）：</strong>
-      <p style="margin:5px 0 0;font-size:12.5px;color:var(--text-sub);line-height:1.5;">${escapeHtml((r.ingredients || []).join('、'))}</p>
+    <div class="tutorial-box">
+      <div class="tutorial-section-head">
+        <strong>🧾 精準份量與食材（100% 無蝦・無蕃茄）</strong>
+        <span class="tutorial-hint">${portionScope}</span>
+      </div>
+      ${renderPortionsMarkup(r)}
+      ${
+        r.isSwapped && r.swapNotes?.length
+          ? `<div class="swap-callout">⚡ 輕盈低糖替換：${escapeHtml(r.swapNotes.join(' · '))}</div>`
+          : ''
+      }
     </div>
 
-    <div style="background:var(--bg-container-low);padding:12px 14px;border-radius:16px;margin-bottom:12px;">
-      <strong style="font-size:13px;">👩‍🍳 製作步驟：</strong>
-      <p style="margin:5px 0 0;font-size:12.5px;color:var(--text-main);line-height:1.6;">${escapeHtml(r.steps)}</p>
+    <div class="tutorial-box">
+      <div class="tutorial-section-head">
+        <strong>👩‍🍳 逐步詳細教學 <span class="tutorial-hint">（撳步驟可打剔）</span></strong>
+        <span class="badge badge-green num" data-step-progress>0 / ${stepsList.length} 步</span>
+      </div>
+      ${renderInteractiveStepsMarkup(stepsList)}
       ${
         equipHints.length
-          ? `<div class="badge-row" style="margin-top:8px;">${equipHints
+          ? `<div class="badge-row" style="margin-top:9px;">${equipHints
               .map((h) => `<span class="badge badge-amber">💡 ${escapeHtml(h)}</span>`)
               .join('')}</div>`
           : ''
       }
     </div>
+
+    ${
+      r.tips
+        ? `<div class="tutorial-tip-box">
+            <strong>💡 零失敗主廚／咖啡師貼士</strong>
+            ${escapeHtml(r.tips)}
+          </div>`
+        : ''
+    }
 
     <div>
       <strong style="font-size:13px;">📅 一鍵排入本週餐單：</strong>
@@ -297,15 +401,15 @@ function updateCustomRuleHint() {
   const cafInput = document.getElementById('new-caffeine');
 
   if (cat === 'food') {
-    hint.textContent = '🛡️ 必須 100% 無蝦；小米氣炸鍋需於 10 分鐘內完成（建議寫明溫度與時間）。';
+    hint.textContent = '🛡️ 必須 100% 無蝦・無蕃茄；小米氣炸鍋需於 10 分鐘內完成（建議寫明溫度與時間）。';
     gfTempRow.hidden = true;
     cafInput.value = '0';
   } else if (cat === 'bf') {
-    hint.textContent = '🧊 男朋友限定：全凍飲、必須含咖啡因 (>0mg)、嚴禁酒精及蝦類。';
+    hint.textContent = '🧊 男朋友限定：全凍飲、必須含咖啡因 (>0mg)、嚴禁酒精、蝦類及蕃茄。';
     gfTempRow.hidden = true;
     if (Number(cafInput.value) === 0) cafInput.value = '85';
   } else {
-    hint.textContent = '🍵 女朋友限定：走甜 (0g) 或微甜 (≤5g)、必須含咖啡因 (>0mg)。';
+    hint.textContent = '🍵 女朋友限定：走甜 (0g) 或微甜 (≤5g)、必須含咖啡因 (>0mg)、嚴禁蝦類及蕃茄。';
     gfTempRow.hidden = false;
     if (Number(sugarInput.value) > 5) sugarInput.value = '4';
     if (Number(cafInput.value) === 0) cafInput.value = '115';
@@ -381,6 +485,9 @@ export function initCustomRecipeForm(onSaved) {
     const allText = [name, tag, device, steps, ...ingredients];
     if (allText.some(containsShrimp)) {
       return showErr('⚠️ 偵測到「蝦」類字眼或食材，已自動攔截以保障無蝦過敏安全！');
+    }
+    if (allText.some(containsTomato)) {
+      return showErr('⚠️ 偵測到「蕃茄／車厘茄／茄汁」相關字眼或食材，已自動攔截（本 App 鎖定無蕃茄配方）！');
     }
 
     if (cat === 'bf') {
@@ -532,7 +639,7 @@ export async function handleIncomingHashSync(rawHashOrUrl) {
       <div>🥗 <strong>飲食模式：</strong>${escapeHtml(s.dietLabel)}</div>
       <div>🍵 <strong>女朋友甜度：</strong>${escapeHtml(s.sweetLabel)}</div>
       <div>⚡ <strong>輕盈低糖替換：</strong>${s.liteSwap ? '已開啟' : '原版配方'}</div>
-      <div>📖 <strong>自訂食譜：</strong>${s.customCount} 款（已通過無蝦／無酒精／控糖過濾）</div>
+      <div>📖 <strong>自訂食譜：</strong>${s.customCount} 款（已通過無蝦／無蕃茄／無酒精／控糖過濾）</div>
     `;
   }
   openModal('incoming-sync-modal');
