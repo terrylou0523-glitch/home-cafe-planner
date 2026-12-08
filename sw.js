@@ -1,4 +1,4 @@
-const CACHE_NAME = 'home-cafe-v4-0';
+const CACHE_NAME = 'home-cafe-v4-1';
 
 const PRECACHE_ASSETS = [
   './',

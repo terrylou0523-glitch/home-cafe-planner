@@ -27,11 +27,11 @@ home-cafe-planner/
 └── js/
     ├── app.js                    # 啟動入口、Service Worker 註冊與事件委派
     ├── constants.js              # 香港食材分流資料、防敏（無蝦）／無蕃茄／無酒精正則規則
-    ├── recipes.js                # 90 款內置食譜庫組裝、輕盈低糖替換與逐步教學正規化
+    ├── recipes.js                # 150 款內置食譜庫組裝、輕盈低糖替換與逐步教學正規化
     ├── recipes/
-    │   ├── food.js               # 30 款小米氣炸鍋早餐（附精準份量＋逐步教學＋貼士）
-    │   ├── bf.js                 # 30 款男朋友全凍飲特調（附精準份量＋逐步教學＋貼士）
-    │   └── gf.js                 # 30 款女朋友走甜／微甜茶咖（附精準份量＋逐步教學＋貼士）
+    │   ├── food.js               # 50 款小米氣炸鍋早餐（附精準份量＋逐步教學＋貼士）
+    │   ├── bf.js                 # 50 款男朋友全凍飲特調（附精準份量＋逐步教學＋貼士）
+    │   └── gf.js                 # 50 款女朋友走甜／微甜茶咖（附精準份量＋逐步教學＋貼士）
     ├── state.js                  # LocalStorage 狀態管理（支援 v3 自動遷移）
     ├── planner.js                # 智能減廢排程演算法（共用新鮮食材優先）
     ├── shopping.js               # 批次一／批次二自動分流採購清單
@@ -43,7 +43,7 @@ home-cafe-planner/
         ├── plannerView.js        # 每週餐單介面
         ├── shoppingView.js       # 採購清單介面
         ├── healthView.js         # 雙人健康儀表板
-        ├── libraryView.js        # 90 款食譜庫搜尋與篩選
+        ├── libraryView.js        # 150 款食譜庫搜尋與篩選
         └── modals.js             # 10 分鐘同步、逐步教學詳情、新增／編輯食譜及雙人同步彈窗
 ```
 

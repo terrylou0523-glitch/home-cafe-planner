@@ -1,4 +1,4 @@
-// 30 Girlfriend Unsweetened (走甜 0g) & Lightly Sweetened (微甜 <=5g) Caffeinated Tea-Coffee
+// 50 Girlfriend Unsweetened (25 走甜 0g) & Lightly Sweetened (25 微甜 <=5g) Caffeinated Tea-Coffee
 // 100% Shrimp-Free, 100% Tomato-Free, Caffeinated
 
 export const GF_RECIPES = [
@@ -451,5 +451,305 @@ export const GF_RECIPES = [
       { title: 'Clean 清洗奶壺並就口品嚐', time: '02:35', detail: '直接就口飲感受鹹香芝士奶蓋配宇治抹茶拿鐵（控糖 4g）；完事即按奶壺 Clean 鍵！' }
     ],
     tips: '將忌廉芝士同鮮奶放小碗用電動攪拌棒打，20 秒就做到茶飲店級芝士奶蓋，仲完全保護 De\'Longhi 奶壺！'
+  },
+  {
+    id: 'g31', cat: 'gf', name: '走甜鐵觀音濃縮鮮奶拿鐵', tag: '走甜', mode: 'protein',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 115, protein: 7, carbs: 9, fat: 5, sugar: 0, caffeine: 110, supportsTemp: true,
+    ingredients: ['無糖鐵觀音茶粉', '全脂鮮奶', 'illy 中焙咖啡豆'],
+    portions: ['無糖鐵觀音茶粉 3g（約 1 滿茶匙）＋溫水 35ml', '全脂鮮奶 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '杯內用溫水＋電動攪拌棒打勻無糖鐵觀音茶粉，注入全脂奶泡與 1 份 Espresso（凍熱皆宜）。',
+    detailedSteps: [
+      { title: '高杯溫水打勻鐵觀音茶湯', time: '00:00', detail: '高杯（≤14cm）加入 3g 無糖鐵觀音茶粉與 35ml 約 60°C 溫水，用電動攪拌棒打 15 秒至蘭花焙香茶沫浮起（嚴禁將茶粉倒入機身／奶壺）。' },
+      { title: '依凍／熱喜好打入全脂奶泡', time: '00:45', detail: '凍飲加 5 粒大冰塊用 Cool 凍奶壺；熱飲換 Hot 熱奶壺打出 150ml 絲滑全脂鮮奶泡。' },
+      { title: '淋上 1 份 Espresso 融合烏龍茶香', time: '01:45', detail: '萃取 1 份 Espresso 淋入杯頂，重焙鐵觀音茶韻與咖啡完美平衡。' },
+      { title: '即按奶壺 Clean 鍵清洗', time: '02:30', detail: '完全 0 添加糖且帶 7g 蛋白質，飲前攪勻即可；完事按 Clean 清洗奶壺！' }
+    ],
+    tips: '鐵觀音茶粉本身焙火香濃、回甘極強，唔落糖已經有濃郁台式碳焙鮮奶茶啡層次！'
+  },
+  {
+    id: 'g32', cat: 'gf', name: '走甜炭焙烏龍燕麥濃縮拿鐵', tag: '走甜', mode: 'balanced',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 125, protein: 4, carbs: 15, fat: 6, sugar: 0, caffeine: 110, supportsTemp: true,
+    ingredients: ['無糖烏龍茶粉', 'Oatly 咖啡師燕麥奶', 'illy 中焙咖啡豆'],
+    portions: ['無糖烏龍茶粉 3g＋溫水 35ml', 'Oatly 咖啡師燕麥奶 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '無糖烏龍茶粉於杯內打勻，配 Oatly 燕麥奶泡與 1 份 Espresso，穀香襯托炭焙茶韻 0 糖順口。',
+    detailedSteps: [
+      { title: '杯內打勻炭焙烏龍茶底', time: '00:00', detail: '高杯（≤14cm）放 3g 無糖烏龍茶粉及 35ml 溫水，用電動攪拌棒徹底攪散至無沉澱。' },
+      { title: '選凍或熱打入 Oatly 燕麥奶泡', time: '00:45', detail: '凍飲加 5 粒大冰塊用 Cool 凍奶壺、熱飲換 Hot 熱奶壺，打入 150ml Oatly 燕麥奶泡。' },
+      { title: '頂層加入 1 份 Espresso', time: '01:45', detail: '萃取 1 份 Espresso 淋於燕麥奶泡表面，形成茶、奶、啡三層自然漸層。' },
+      { title: '按 Clean 鍵清洗奶壺', time: '02:30', detail: '0 添加糖依然有燕麥天然穀甜，完事即按 Clean 清洗奶壺。' }
+    ],
+    tips: '炭焙烏龍配 Oatly 燕麥奶係精品茶飲店熱賣組合，熱飲特別香滑暖身！'
+  },
+  {
+    id: 'g33', cat: 'gf', name: '走甜茉莉綠茶氣泡冷萃', tag: '走甜', mode: 'protein',
+    device: 'Cold Brew 冷萃模式', usesMilkCarafe: false, needsWhisk: true, supportsTemp: false,
+    kcal: 15, protein: 0, carbs: 3, fat: 0, sugar: 0, caffeine: 115,
+    ingredients: ['無糖茉莉綠茶粉', '無糖梳打水', '新鮮檸檬', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖茉莉綠茶粉 2g＋溫水 25ml', '冰凍無糖梳打水 150ml', '新鮮檸檬 1/4 個（榨汁提香）＋1 片裝飾', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 6 粒'],
+    steps: '高杯放檸檬汁、冰塊及無糖梳打水，緩緩疊上打勻無糖茉莉綠茶液與 Cold Brew，花香極清爽。',
+    detailedSteps: [
+      { title: '小杯預打濃縮茉莉綠茶液', time: '00:00', detail: '小杯中以 25ml 溫水＋電動攪拌棒打勻 2g 無糖茉莉綠茶粉（散發淡雅茉莉花香）。' },
+      { title: '高杯備檸檬無糖梳打冰底', time: '00:35', detail: '高杯（≤14cm）擠入 1/4 個檸檬汁並貼檸檬片，加滿 6 粒大冰塊再緩慢倒入 150ml 無糖梳打水。' },
+      { title: '輕倒茉莉茶湯並萃 Cold Brew', time: '01:05', detail: '輕倒茉莉綠茶液入氣泡水，再於 De\'Longhi 按 Cold Brew 模式萃取冷萃咖啡於頂層。' },
+      { title: '輕攪享用 0 糖花茶氣泡', time: '02:35', detail: '僅 15 kcal、0 糖又免洗奶壺，茉莉花香跟檸檬冷萃極清新解膩！' }
+    ],
+    tips: '無糖茉莉綠茶粉用約 45–50°C 溫水沖泡最能留住花香而唔出茶澀味。'
+  },
+  {
+    id: 'g34', cat: 'gf', name: '走甜錫蘭紅茶豆乳港式鴛鴦', tag: '走甜', mode: 'protein',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 100, protein: 8, carbs: 6, fat: 5, sugar: 0, caffeine: 120, supportsTemp: true,
+    ingredients: ['無糖錫蘭紅茶粉', '無糖豆漿', 'illy 中焙咖啡豆'],
+    portions: ['無糖錫蘭紅茶粉 2.5g＋熱水 35ml', '無糖豆漿 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '高杯打勻無糖錫蘭紅茶粉，注入無糖豆漿奶泡與 Espresso，低卡高蛋白無糖港式豆乳鴛鴦。',
+    detailedSteps: [
+      { title: '高杯熱水打勻錫蘭紅茶茶底', time: '00:00', detail: '高杯（≤14cm）加入 2.5g 無糖錫蘭紅茶粉與 35ml 約 70°C 熱水，用電動攪拌棒打勻成濃紅茶液。' },
+      { title: '無糖豆漿打入植物奶泡', time: '00:45', detail: '凍飲加 5 粒大冰塊並將冰無糖豆漿倒入 Cool 凍奶壺；熱飲則換 Hot 熱奶壺打出 150ml 豆乳奶泡。' },
+      { title: '加入 1 份 Espresso 成「走甜豆乳鴛鴦」', time: '01:45', detail: '萃取 1 份 Espresso 淋入杯頂，紅茶醇厚跟豆香 Espresso 完美結合。' },
+      { title: '即按奶壺 Clean 鍵沖洗', time: '02:30', detail: '整杯得 100 kcal、0g 糖但提供 8g 蛋白；記得即刻按 Clean 清洗走豆漿！' }
+    ],
+    tips: '錫蘭紅茶粉本身較耐高溫，用 70°C 溫熱水沖會比 50°C 更出香港茶餐廳茶香！'
+  },
+  {
+    id: 'g35', cat: 'gf', name: '走甜黑芝麻玄米燕麥濃縮拿鐵', tag: '走甜', mode: 'balanced',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 145, protein: 5, carbs: 16, fat: 7, sugar: 0, caffeine: 105, supportsTemp: true,
+    ingredients: ['無糖玄米茶粉', '無糖黑芝麻粉', 'Oatly 咖啡師燕麥奶', 'illy 中焙咖啡豆'],
+    portions: ['無糖玄米茶粉 2g＋無糖黑芝麻粉 1 茶匙（約 4g）', '溫水 35ml', 'Oatly 咖啡師燕麥奶 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '高杯內打勻無糖玄米茶粉與黑芝麻粉，注入 Oatly 燕麥奶泡及 1 份 Espresso，雙重堅果穀香。',
+    detailedSteps: [
+      { title: '高杯雙粉溫水打成芝麻炒米糊', time: '00:00', detail: '高杯（≤14cm）加入玄米茶粉、無糖黑芝麻粉及 35ml 溫水，用電動攪拌棒徹底打 15 秒至順滑起香。' },
+      { title: '加冰（凍飲）並打 Oatly 燕麥奶泡', time: '00:45', detail: '凍飲加 5 粒大冰塊用 Cool 奶壺、熱飲用 Hot 奶壺，打入 150ml Oatly 燕麥奶泡。' },
+      { title: '萃取 1 份 Espresso 融合', time: '01:45', detail: '將 1 份 Espresso 慢慢倒落頂層，炭灰色芝麻漸層超有質感。' },
+      { title: '按 Clean 鍵清洗奶壺', time: '02:30', detail: '0 添加糖靠芝麻與炒米天然香氣已經好有滿足感，用完記得按 Clean！' }
+    ],
+    tips: '黑芝麻含豐富芝麻素與健康油脂，配玄米炒香做成熱飲特別滋潤！'
+  },
+  {
+    id: 'g36', cat: 'gf', name: '走甜京都焙茶豆乳濃縮拿鐵', tag: '走甜', mode: 'protein',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 105, protein: 8, carbs: 6, fat: 5, sugar: 0, caffeine: 105, supportsTemp: true,
+    ingredients: ['無糖焙茶粉', '無糖豆漿', 'illy 中焙咖啡豆'],
+    portions: ['無糖焙茶粉 3g＋溫水 35ml', '無糖豆漿 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '高杯打勻無糖焙茶粉，配高蛋白無糖豆漿奶泡與 Espresso，豆香烘焙 0 糖最輕盈。',
+    detailedSteps: [
+      { title: '杯底溫水打勻無糖焙茶液', time: '00:00', detail: '高杯（≤14cm）落 3g 無糖焙茶粉及 35ml 溫水，用電動攪拌棒打勻。' },
+      { title: '用無糖豆漿打出細密植物奶泡', time: '00:40', detail: '凍飲加 5 粒大冰塊用 Cool 奶壺、熱飲用 Hot 奶壺，打入 150ml 無糖豆漿。' },
+      { title: '淋上 1 份 Espresso', time: '01:40', detail: '萃取 1 份 Espresso 倒落頂層，炭焙茶與黃豆堅果氣息超夾。' },
+      { title: '立即 Clean 清洗奶壺', time: '02:25', detail: '零糖零乳糖但有 8g 蛋白，完事記得即按 Clean 鍵清洗走豆漿。' }
+    ],
+    tips: '豆漿本身味道較淡，加重至 3g 焙茶粉就可以做出茶味好出嘅走甜 Hojicha Soy Latte。'
+  },
+  {
+    id: 'g37', cat: 'gf', name: '走甜伯爵茶燕麥濃縮拿鐵', tag: '走甜', mode: 'balanced',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 125, protein: 4, carbs: 15, fat: 6, sugar: 0, caffeine: 115, supportsTemp: true,
+    ingredients: ['無糖伯爵茶粉', 'Oatly 咖啡師燕麥奶', 'illy 中焙咖啡豆'],
+    portions: ['無糖伯爵茶粉 2g＋溫水 30ml', 'Oatly 咖啡師燕麥奶 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '杯底打勻無糖伯爵茶粉，注入 Oatly 燕麥奶泡與 1 份 Espresso，佛手柑花香配穀物甜感 0 糖。',
+    detailedSteps: [
+      { title: '杯底打滑無糖伯爵茶液', time: '00:00', detail: '高杯（≤14cm）放 2g 無糖伯爵茶粉同 30ml 溫水，用電動攪拌棒攪勻至佛手柑香氣散出。' },
+      { title: '按凍／熱選奶壺打 Oatly 燕麥奶', time: '00:40', detail: '凍飲放 5 粒大冰塊配 Cool 奶壺、熱飲換 Hot 奶壺，打出 150ml 燕麥奶泡。' },
+      { title: '注入 1 份 Espresso 做英式 Dirty', time: '01:40', detail: '萃取 1 份 Espresso 淋於面層，英式伯爵花香、燕麥與咖啡三層順滑融合。' },
+      { title: '按 Clean 鍵保養奶壺', time: '02:25', detail: '飲前攪勻享受 0 糖伯爵燕麥咖啡，完事記得按奶壺 Clean 鍵！' }
+    ],
+    tips: 'Oatly 燕麥奶比鮮奶多一份天然麥香甜感，配合伯爵茶飲落完全唔覺得係走甜！'
+  },
+  {
+    id: 'g38', cat: 'gf', name: '走甜烏龍海鹽凍奶蓋冷萃', tag: '走甜', mode: 'protein',
+    device: 'Cold Brew + Cool 凍奶壺', usesMilkCarafe: true, needsWhisk: true, supportsTemp: false,
+    kcal: 105, protein: 6, carbs: 8, fat: 5, sugar: 0, caffeine: 115,
+    ingredients: ['無糖烏龍茶粉', '全脂鮮奶', '海鹽', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖烏龍茶粉 3g＋溫水 30ml', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '全脂鮮奶 110ml（入 Cool 凍奶壺）', '海鹽 1 小撮', '大粒冰塊 6 粒'],
+    steps: '高杯打勻烏龍茶液加冰及 Cold Brew，面頭打厚身凍奶泡撒海鹽，0 糖茶飲店海鹽烏龍奶蓋感。',
+    detailedSteps: [
+      { title: '高杯打勻無糖炭焙烏龍液', time: '00:00', detail: '高杯（≤14cm）放 3g 無糖烏龍茶粉＋30ml 溫水用電動攪拌棒打勻。' },
+      { title: '加滿冰塊並萃 Cold Brew 拌勻', time: '00:40', detail: '放 6 粒大冰塊，按 Cold Brew 模式萃取 1 份咖啡落杯並輕攪成烏龍冷萃底。' },
+      { title: 'Cool 凍奶壺打入厚凍奶泡', time: '02:10', detail: '裝上全脂鮮奶 Cool 凍奶壺打入 3cm 厚綿密白奶泡蓋頂。' },
+      { title: '撒海鹽提甘＋Clean 奶壺', time: '02:55', detail: '奶蓋表面撒 1 小撮海鹽，就口飲感受鹹芝士般奶香配甘醇烏龍咖啡；用完即按 Clean！' }
+    ],
+    tips: '烏龍茶配少許海鹽特別容易帶出茶湯回甘感，完全唔洗落糖就飲到似台式海鹽奶蓋茶！'
+  },
+  {
+    id: 'g39', cat: 'gf', name: '走甜抹茶杏仁奶濃縮拿鐵', tag: '走甜', mode: 'protein',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 78, protein: 3, carbs: 5, fat: 5, sugar: 0, caffeine: 115, supportsTemp: true,
+    ingredients: ['辻利即溶無糖宇治抹茶粉', '無糖杏仁奶', 'illy 中焙咖啡豆'],
+    portions: ['辻利即溶無糖宇治抹茶粉 2.5g＋溫水 30ml', '無糖杏仁奶 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '杯內打勻無糖抹茶，注入低卡無糖杏仁奶泡與 Espresso，整杯僅 78 kcal / 0 糖極輕盈。',
+    detailedSteps: [
+      { title: '高杯溫水打勻宇治抹茶底', time: '00:00', detail: '高杯（≤14cm）加入 2.5g 無糖抹茶粉與 30ml 溫水，用電動攪拌棒打勻至無粉粒。' },
+      { title: '無糖杏仁奶入奶壺打泡', time: '00:40', detail: '凍飲加 5 粒大冰塊配 Cool 凍奶壺、熱飲用 Hot 熱奶壺，打出堅果香杏仁奶泡。' },
+      { title: '頂層加入 1 份 Espresso', time: '01:40', detail: '萃取 1 份 Espresso 淋面，杏仁堅果香、抹茶微甘與中焙咖啡極清爽。' },
+      { title: '按 Clean 鍵清洗奶壺', time: '02:25', detail: '全系列中熱量最低嘅奶類 Dirty 抹茶拿鐵（78 kcal / 0g 糖），完事即按 Clean！' }
+    ],
+    tips: '無糖杏仁奶每杯少一半以上卡路里，最啱配芝士多士或牛角包等較飽肚早餐平衡熱量！'
+  },
+  {
+    id: 'g40', cat: 'gf', name: '微甜鐵觀音蜂蜜濃縮拿鐵', tag: '微甜', mode: 'balanced',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 135, protein: 7, carbs: 14, fat: 5, sugar: 4, caffeine: 110, supportsTemp: true,
+    ingredients: ['無糖鐵觀音茶粉', '全脂鮮奶', '蜜糖', 'illy 中焙咖啡豆'],
+    portions: ['無糖鐵觀音茶粉 3g＋溫水 35ml', '純蜜糖 半茶匙（約 4g 控糖）', '全脂鮮奶 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '杯內打勻鐵觀音茶粉與半茶匙蜜糖，注入全脂奶泡及 Espresso，茶香蜜韻柔和僅 4g 糖。',
+    detailedSteps: [
+      { title: '高杯打勻鐵觀音＋半茶匙蜜糖', time: '00:00', detail: '高杯（≤14cm）放入 3g 無糖鐵觀音茶粉、半茶匙蜜糖與 35ml 約 60°C 溫水，用電動攪拌棒攪打 15 秒溶勻。' },
+      { title: '按凍／熱注入全脂奶泡', time: '00:45', detail: '凍飲加 5 粒大冰塊配 Cool 凍奶壺、熱飲改用 Hot 熱奶壺，打入 150ml 鮮奶泡。' },
+      { title: '淋上 1 份 Espresso', time: '01:45', detail: '萃取 1 份 Espresso 淋入頂層，蜜香帶出鐵觀音焙茶餘韻。' },
+      { title: '按 Clean 鍵清潔奶壺', time: '02:30', detail: '輕攪後品嚐花蜜茶香拿鐵（糖分 ≤4g），用完記得按奶壺 Clean 鍵！' }
+    ],
+    tips: '半茶匙蜂蜜已足夠帶出鐵觀音茶葉甜潤感，唔會蓋過茶味亦符合 ≤5g 微甜原則。'
+  },
+  {
+    id: 'g41', cat: 'gf', name: '微甜桂花烏龍濃縮冷萃', tag: '微甜', mode: 'protein',
+    device: 'Cold Brew 冷萃模式', usesMilkCarafe: false, needsWhisk: true, supportsTemp: false,
+    kcal: 38, protein: 0, carbs: 9, fat: 0, sugar: 4, caffeine: 115,
+    ingredients: ['無糖烏龍茶粉', '桂花蜜', '無糖梳打水', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖烏龍茶粉 2.5g＋溫水 25ml', '桂花蜜 1 平茶匙（約 6g，控糖 4g）', '冰凍無糖梳打水 150ml', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 6 粒'],
+    steps: '高杯用溫水打勻烏龍茶粉與 1 平茶匙桂花蜜，加滿冰及無糖梳打水，面頭萃取 Cold Brew。',
+    detailedSteps: [
+      { title: '小杯溫水打勻烏龍與桂花蜜', time: '00:00', detail: '小杯放入 2.5g 無糖烏龍茶粉、1 平茶匙桂花蜜及 25ml 溫水，用電動攪拌棒攪勻至花蜜完全化開（鎖死 ≤4g 糖）。' },
+      { title: '高杯裝冰倒入無糖梳打水', time: '00:40', detail: '高杯（≤14cm）加滿 6 粒大冰塊，倒入 150ml 冰凍無糖梳打水至七分滿。' },
+      { title: '疊上桂花烏龍茶湯＋Cold Brew', time: '01:05', detail: '緩慢倒入桂花烏龍茶液，再放到咖啡機按 Cold Brew 模式萃取咖啡於頂層。' },
+      { title: '輕攪飲盡高雅桂花氣泡', time: '02:35', detail: '免洗奶壺又只有 38 kcal，飲起嚟有滿口清雅桂花烏龍香！' }
+    ],
+    tips: '精準用「1 平茶匙」桂花蜜（唔好滿匙），已經香甜撲鼻又嚴守 4g 糖微甜指標！'
+  },
+  {
+    id: 'g42', cat: 'gf', name: '微甜茉莉白桃冷萃茶咖', tag: '微甜', mode: 'balanced',
+    device: 'Cold Brew 冷萃模式', usesMilkCarafe: false, needsWhisk: true, supportsTemp: false,
+    kcal: 24, protein: 0, carbs: 5, fat: 0, sugar: 3, caffeine: 115,
+    ingredients: ['無糖茉莉綠茶粉', '無糖白桃氣泡水', '清淨園低卡阿洛酮糖漿', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖茉莉綠茶粉 2g＋溫水 25ml', '清淨園低卡阿洛酮糖漿 1 茶匙（約 5ml）', '冰凍無糖白桃氣泡水 155ml', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 6 粒'],
+    steps: '高杯滿冰倒無糖白桃氣泡水，緩緩疊上微甜茉莉綠茶液及 Cold Brew，雙重花果香僅 24 kcal。',
+    detailedSteps: [
+      { title: '小杯打勻微甜茉莉綠茶液', time: '00:00', detail: '小杯加入 2g 無糖茉莉綠茶粉、1 茶匙阿洛酮糖漿與 25ml 溫水，用電動攪拌棒打勻。' },
+      { title: '高杯裝滿冰倒無糖白桃氣泡水', time: '00:35', detail: '高杯（≤14cm）加滿 6 粒大冰塊，沿杯壁慢慢倒入 155ml 無糖白桃氣泡水（切忌落入機身水箱）。' },
+      { title: '倒入茉莉茶液並萃 Cold Brew', time: '01:05', detail: '輕倒茉莉綠茶液入白桃氣泡，再於 De\'Longhi 按 Cold Brew 模式萃取 1 份冷萃淋面。' },
+      { title: '輕拌享受蜜桃茉莉清香', time: '02:35', detail: '整杯僅 24 kcal / 3g 糖，白桃同茉莉花茶味道極浪漫又輕盈！' }
+    ],
+    tips: '茉莉花同白桃味極夾，比純水配梳打更加有水果茶氣息而完全唔肥！'
+  },
+  {
+    id: 'g43', cat: 'gf', name: '微甜宇治抹茶士多啤梨凍拿鐵（控糖版）', tag: '微甜', mode: 'indulge',
+    device: 'Espresso + Cool 凍奶壺', usesMilkCarafe: true, needsWhisk: true, supportsTemp: false,
+    kcal: 135, protein: 7, carbs: 14, fat: 5, sugar: 4, caffeine: 115,
+    ingredients: ['辻利即溶無糖宇治抹茶粉', '士多啤梨', '全脂鮮奶', '清淨園低卡阿洛酮糖漿', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['辻利即溶無糖宇治抹茶粉 2.5g＋溫水 25ml', '新鮮士多啤梨 2 粒（約 30g 壓蓉，僅 ~1.5g 天然果糖）', '清淨園低卡阿洛酮糖漿 1 茶匙', '全脂鮮奶 130ml（入 Cool 凍奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒'],
+    steps: '杯底壓出士多啤梨蓉拌阿洛酮糖漿，加冰用 Cool 奶壺打鮮奶，再淋無糖抹茶液與 Espresso 成粉白綠啡漸層。',
+    detailedSteps: [
+      { title: '小杯打抹茶液＋高杯底壓士多啤梨', time: '00:00', detail: '小杯以 25ml 溫水＋電動攪拌棒打勻抹茶液備用；透明高杯（≤14cm）放入 2 粒士多啤梨＋1 茶匙阿洛酮糖漿用匙壓出果泥。' },
+      { title: '加冰並用 Cool 奶壺打鮮奶', time: '00:50', detail: '高杯放入 5 粒大冰塊鎖住草莓底，裝上全脂鮮奶 Cool 凍奶壺打入 130ml 鮮奶（粉紅＋純白雙層！）。' },
+      { title: '緩緩淋上抹茶液與 Espresso', time: '01:55', detail: '沿冰塊輕倒翠綠抹茶液，再淋上 1 份 Espresso，呈現四色春日漸層打卡杯。' },
+      { title: '即按奶壺 Clean 鍵清潔', time: '02:35', detail: '飲前攪勻感受草莓奶香配宇治抹茶咖啡（嚴控 ≤4g 糖）；用完即按 Clean！' }
+    ],
+    tips: '靠新鮮士多啤梨僅 2 粒做天然粉紅果泥（只有 ~1.5g 糖）加上零卡阿洛酮糖漿，既靚到似日本 Cafe 又完全唔超糖！'
+  },
+  {
+    id: 'g44', cat: 'gf', name: '微甜烏龍生椰濃縮拿鐵', tag: '微甜', mode: 'balanced',
+    device: 'Espresso 熱萃', usesMilkCarafe: false, needsWhisk: true,
+    kcal: 145, protein: 3, carbs: 13, fat: 9, sugar: 3, caffeine: 110, supportsTemp: true,
+    ingredients: ['無糖烏龍茶粉', '厚椰乳', '清淨園低卡阿洛酮糖漿', 'illy 中焙咖啡豆'],
+    portions: ['無糖烏龍茶粉 3g＋溫水 35ml', '清淨園低卡阿洛酮糖漿 1 茶匙（約 5ml）', '厚椰乳 140ml（凍飲雪凍 / 熱飲隔水微溫）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '高杯打勻無糖烏龍茶粉與阿洛酮糖漿，倒入厚椰乳配 1 份 Espresso，炭焙茶韻配椰奶絲滑且免洗奶壺。',
+    detailedSteps: [
+      { title: '高杯打勻微甜炭焙烏龍底', time: '00:00', detail: '高杯（≤14cm）放 3g 無糖烏龍茶粉、1 茶匙阿洛酮糖漿與 35ml 溫水，用電動攪拌棒打勻。' },
+      { title: '加冰（凍飲）倒入厚椰乳', time: '00:45', detail: '凍飲加 5 粒大冰塊後直接倒入 140ml 冰凍厚椰乳；熱飲則略微加熱厚椰乳倒入（不入奶壺）。' },
+      { title: '萃取 1 份 Espresso 淋面', time: '01:15', detail: '加 1 份 Espresso 於面層，烏龍焙香加厚椰乳奶感超級絲滑！' },
+      { title: '攪勻即飲（免洗奶壺）', time: '02:00', detail: '糖分僅 3g 且免洗奶泡壺，平日朝早 3 分鐘內做好！' }
+    ],
+    tips: '生椰乳自帶天然清甜，只需 1 茶匙阿洛酮糖漿即提鮮！'
+  },
+  {
+    id: 'g45', cat: 'gf', name: '微甜錫蘭港式絲滑微甜鴛鴦', tag: '微甜', mode: 'balanced',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 145, protein: 7, carbs: 11, fat: 8, sugar: 4, caffeine: 120, supportsTemp: true,
+    ingredients: ['無糖錫蘭紅茶粉', '淡奶', '全脂鮮奶', '清淨園低卡阿洛酮糖漿', 'illy 中焙咖啡豆'],
+    portions: ['無糖錫蘭紅茶粉 2.5g＋熱水 35ml', '黑白淡奶 20ml', '清淨園低卡阿洛酮糖漿 1 湯匙', '全脂鮮奶 120ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '熱水打勻錫蘭紅茶粉、阿洛酮糖漿與黑白淡奶做「茶走／微甜茶底」，配奶泡與 Espresso（凍熱皆宜）。',
+    detailedSteps: [
+      { title: '熱水打勻紅茶並加淡奶與糖漿', time: '00:00', detail: '高杯（≤14cm）將 2.5g 無糖錫蘭紅茶粉＋35ml 約 70°C 熱水用電動攪拌棒打勻，加入 20ml 黑白淡奶及 1 湯匙阿洛酮糖漿攪勻。' },
+      { title: '按凍／熱模式注入鮮奶泡', time: '00:45', detail: '凍飲加 5 粒大冰塊配 Cool 奶壺、熱飲改用 Hot 熱奶壺打出 120ml 全脂奶泡。' },
+      { title: '淋上 1 份 Espresso 完成微甜鴛鴦', time: '01:45', detail: '萃取 1 份 Espresso 淋入杯頂，還原香港精品茶記絲滑厚身鴛鴦但只得 ≤4g 糖！' },
+      { title: '按奶壺 Clean 鍵清潔', time: '02:30', detail: '飲前攪勻品嚐，完事即按奶壺 Clean 鍵清洗。' }
+    ],
+    tips: '用「黑白淡奶 ＋ 阿洛酮糖漿」代替全糖煉奶，完美重現絲襪奶厚感同時幫女朋友控糖 ≤4g！'
+  },
+  {
+    id: 'g46', cat: 'gf', name: '微甜柚子焙茶氣泡冷萃', tag: '微甜', mode: 'balanced',
+    device: 'Cold Brew 冷萃模式', usesMilkCarafe: false, needsWhisk: true, supportsTemp: false,
+    kcal: 42, protein: 0, carbs: 10, fat: 0, sugar: 5, caffeine: 110,
+    ingredients: ['無糖焙茶粉', '韓式柚子茶醬', '無糖梳打水', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖焙茶粉 2.5g＋溫水 25ml', '韓式柚子茶醬 1 平茶匙（約 8g，控糖 5g）', '冰凍無糖梳打水 155ml', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 6 粒'],
+    steps: '杯底拌勻韓式柚子醬與焙茶液，加冰及無糖梳打水，面頭萃取 Cold Brew，柑橘焙香清爽控糖。',
+    detailedSteps: [
+      { title: '高杯打勻柚子醬與無糖焙茶', time: '00:00', detail: '高杯（≤14cm）加入 1 平茶匙韓式柚子茶醬（嚴格控糖 ≤5g）、2.5g 無糖焙茶粉及 25ml 溫水，用電動攪拌棒打勻化開果醬。' },
+      { title: '放滿大冰塊固定果香底', time: '00:45', detail: '放入 6 粒大冰塊至八分滿降溫。' },
+      { title: '沿杯壁倒無糖梳打水', time: '01:05', detail: '緩慢倒入 155ml 無糖梳打水至七分滿保留氣泡。' },
+      { title: 'Cold Brew 模式萃取上層', time: '01:30', detail: '按 De\'Longhi Cold Brew 模式萃取 1 份冷萃落面，飲前攪勻柚子皮絲與烘焙咖啡茶香！' }
+    ],
+    tips: '焙茶嘅炒香同韓國柚子柑橘香超級夾，比一般凍檸茶更有日本和風感。'
+  },
+  {
+    id: 'g47', cat: 'gf', name: '微甜黑芝麻抹茶豆乳拿鐵', tag: '微甜', mode: 'protein',
+    device: 'Espresso + 凍/熱奶壺', usesMilkCarafe: true, needsWhisk: true,
+    kcal: 140, protein: 9, carbs: 11, fat: 7, sugar: 3, caffeine: 115, supportsTemp: true,
+    ingredients: ['辻利即溶無糖宇治抹茶粉', '無糖黑芝麻粉', '無糖豆漿', '清淨園低卡阿洛酮糖漿', 'illy 中焙咖啡豆'],
+    portions: ['辻利即溶無糖宇治抹茶粉 2g＋無糖黑芝麻粉 1 茶匙（約 4g）', '清淨園低卡阿洛酮糖漿 1 茶匙（約 5ml）', '溫水 35ml', '無糖豆漿 150ml（入 Cool／Hot 奶壺）', 'illy 中焙咖啡豆 1 份 Espresso（約 40ml）', '大粒冰塊 5 粒（凍飲用）'],
+    steps: '高杯打勻抹茶、黑芝麻粉與阿洛酮糖漿，注入無糖豆漿奶泡與 Espresso，養生高蛋白僅 3g 糖。',
+    detailedSteps: [
+      { title: '高杯打勻黑芝麻抹茶雙粉液', time: '00:00', detail: '高杯（≤14cm）放無糖抹茶粉、無糖黑芝麻粉、1 茶匙阿洛酮糖漿與 35ml 溫水，用電動攪拌棒攪勻至絲滑無渣。' },
+      { title: '無糖豆漿入奶壺打出細滑泡', time: '00:45', detail: '凍飲加 5 粒大冰塊用 Cool 奶壺、熱飲換 Hot 奶壺，打入 150ml 無糖豆漿奶泡。' },
+      { title: '頂層加入 1 份 Espresso', time: '01:45', detail: '萃取 1 份 Espresso 淋入杯頂，呈現灰黑、抹茶綠與乳白深啡多層視覺！' },
+      { title: '即時 Clean 清洗奶壺', time: '02:30', detail: '單杯有成 9g 優質蛋白兼只有 3g 糖，完事記得即按 Clean 清洗奶壺！' }
+    ],
+    tips: '黑芝麻加抹茶屬於京都傳統和菓子配搭，配豆奶香滑之餘對頭髮皮膚都好有益！'
+  },
+  {
+    id: 'g48', cat: 'gf', name: '微甜伯爵青檸氣泡冷萃', tag: '微甜', mode: 'protein',
+    device: 'Cold Brew 冷萃模式', usesMilkCarafe: false, needsWhisk: true, supportsTemp: false,
+    kcal: 24, protein: 0, carbs: 5, fat: 0, sugar: 3, caffeine: 115,
+    ingredients: ['無糖伯爵茶粉', '新鮮青檸', '無糖梳打水', '清淨園低卡阿洛酮糖漿', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖伯爵茶粉 2g＋溫水 25ml', '清淨園低卡阿洛酮糖漿 1 茶匙（約 5ml）', '新鮮青檸 1/4 個（榨汁＋1 片裝飾）', '冰凍無糖梳打水 150ml', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 6 粒'],
+    steps: '小杯打勻伯爵茶液與阿洛酮糖漿，高杯備青檸汁、冰塊與無糖梳打水，疊上茶湯與 Cold Brew。',
+    detailedSteps: [
+      { title: '小杯打勻微甜伯爵茶液', time: '00:00', detail: '小杯加入 2g 無糖伯爵茶粉、1 茶匙阿洛酮糖漿及 25ml 溫水，用電動攪拌棒打勻。' },
+      { title: '高杯備新鮮青檸梳打冰底', time: '00:35', detail: '高杯（≤14cm）榨入 1/4 個青檸汁、貼一片青檸，加滿 6 粒大冰塊後緩慢倒入 150ml 無糖梳打水。' },
+      { title: '輕倒伯爵茶液並萃 Cold Brew', time: '01:05', detail: '將微甜伯爵茶液沿冰塊輕輕倒入，再放到咖啡機按 Cold Brew 模式萃取咖啡疊於頂層。' },
+      { title: '輕拌飲用（僅 24 kcal / 3g 糖）', time: '02:35', detail: '佛手柑與青檸柑橘氣息雙重爆發，清爽零負擔又免洗奶壺！' }
+    ],
+    tips: '青檸同伯爵茶入面嘅佛手柑都係柑橘類香氣，拼埋一齊飲似飲緊高級香草氣泡茶啡！'
+  },
+  {
+    id: 'g49', cat: 'gf', name: '微甜焙茶芝士奶蓋冷萃', tag: '微甜', mode: 'indulge',
+    device: 'Cold Brew + Cool 凍奶壺', usesMilkCarafe: true, needsWhisk: true, supportsTemp: false,
+    kcal: 155, protein: 7, carbs: 11, fat: 9, sugar: 4, caffeine: 115,
+    ingredients: ['無糖焙茶粉', '忌廉芝士', '全脂鮮奶', '清淨園低卡阿洛酮糖漿', '海鹽', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖焙茶粉 3g＋溫水 30ml', '忌廉芝士 15g（軟化）＋鮮奶 20ml＋海鹽 1 撮（打奶蓋）', '全脂鮮奶 100ml（入 Cool 凍奶壺）', '清淨園低卡阿洛酮糖漿 1 茶匙', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 5 粒'],
+    steps: '高杯打勻焙茶加冰、Cold Brew 與 Cool 鮮奶，頂層蓋上小碗打勻嘅微鹹忌廉芝士奶蓋。',
+    detailedSteps: [
+      { title: '小碗打好微鹹芝士奶蓋', time: '00:00', detail: '小碗內放 15g 軟化忌廉芝士、20ml 鮮奶、1 茶匙阿洛酮糖漿與 1 小撮海鹽，用電動攪拌棒打發 20 秒成滑溜奶蓋（勿放入奶壺）。' },
+      { title: '高杯打勻焙茶加冰及 Cold Brew', time: '00:45', detail: '高杯（≤14cm）將 3g 無糖焙茶粉＋30ml 溫水打勻，放 5 粒大冰塊，按 Cold Brew 模式萃取咖啡直落杯中，再用 Cool 奶壺打入 100ml 凍鮮奶。' },
+      { title: '緩緩倒上微鹹芝士奶蓋封頂', time: '02:15', detail: '用湯匙把預調好嘅芝士奶蓋輕鋪於面層，可撒極少焙茶粉裝飾。' },
+      { title: '按 Clean 鍵清洗奶壺並就口飲', time: '02:45', detail: '直接就口飲感受到炭焙茶咖同濃郁鹹芝士奶蓋完美結合（控糖 ≤4g）；記得按 Clean 清洗奶壺！' }
+    ],
+    tips: '芝士奶蓋一定要喺小碗用手持電動攪拌棒打發，唔單止 20 秒即成，仲百分百保護 De\'Longhi 奶壺管路！'
+  },
+  {
+    id: 'g50', cat: 'gf', name: '微甜茉莉椰青水濃縮冷萃', tag: '微甜', mode: 'protein',
+    device: 'Cold Brew 冷萃模式', usesMilkCarafe: false, needsWhisk: true, supportsTemp: false,
+    kcal: 48, protein: 0, carbs: 11, fat: 0, sugar: 5, caffeine: 115,
+    ingredients: ['無糖茉莉綠茶粉', '100% 純椰青水', 'illy 中焙咖啡豆', '大粒冰塊'],
+    portions: ['無糖茉莉綠茶粉 2g＋溫水 25ml', '冰凍 100% 純椰青水 160ml（無添加糖）', 'illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 90ml）', '大粒冰塊 6 粒'],
+    steps: '高杯加冰倒入 100% 純椰青水，淋上打勻無糖茉莉綠茶液與 Cold Brew，天然微甜零脂肪。',
+    detailedSteps: [
+      { title: '小杯打勻無糖茉莉綠茶濃縮液', time: '00:00', detail: '小杯放 2g 無糖茉莉綠茶粉與 25ml 溫水，用電動攪拌棒打勻釋出清香。' },
+      { title: '高杯滿冰倒入 100% 純椰青水', time: '00:35', detail: '高杯（≤14cm）放滿 6 粒大冰塊，倒入 160ml 雪凍 100% 純椰青水至七分滿（純椰青水帶天然微甜約 5g 糖）。' },
+      { title: '輕淋茉莉茶液並萃 Cold Brew', time: '01:00', detail: '沿冰塊慢慢倒入茉莉茶液，再於 De\'Longhi 按 Cold Brew 模式萃取 1 份冷萃落最頂層。' },
+      { title: '攪勻飲用（零脂肪・免洗奶壺）', time: '02:30', detail: '椰青水嘅天然清甜將茉莉花香同冷萃咖啡串連得極清新，運動或早上補水首選！' }
+    ],
+    tips: '揀透明支裝無加糖嘅 100% 純椰青水（唔係濃椰漿），每杯僅 48 kcal、0g 脂肪，天然控糖 ≤5g！'
   }
 ];

@@ -1,4 +1,4 @@
-// Complete 90-recipe database (30 Xiaomi Air Fryer Breakfasts + 30 Boyfriend Iced Drinks + 30 Girlfriend Tea-Coffee)
+// Complete 150-recipe database (50 Xiaomi Air Fryer Breakfasts + 50 Boyfriend Iced Drinks + 50 Girlfriend Tea-Coffee)
 // 100% Shrimp-Free, 100% Tomato-Free, 100% Caffeinated Drinks, Girlfriend Sugar <= 5g
 
 import { FOOD_RECIPES } from './recipes/food.js';
