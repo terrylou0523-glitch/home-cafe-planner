@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="香港情侶專用每週健康早餐與咖啡特調規劃 App（無蝦安心版）" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Home Café" />
+  <meta name="theme-color" content="#FCF7F2" />
+  <title>Home Café Planner · 雙人健康早餐與咖啡特調</title>
+
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png" />
+  <link rel="manifest" href="./manifest.json" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/views.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="./assets/icons/icon.svg" alt="Home Café" class="brand-badge-img" width="44" height="44" />
+        <div class="brand-title">
+          <h1>Home Café Planner</h1>
+          <p>
+            <span class="safe-dot" aria-hidden="true"></span>
+            無蝦安心版 · De'Longhi × 小米氣炸鍋
+          </p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="open-install-btn" class="pill-btn pill-btn-tonal" type="button" aria-label="雙人同步與安裝桌面">
+          <span aria-hidden="true">💑</span>
+          <span>同步 / 安裝</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <!-- VIEW 1: WEEKLY PLANNER -->
+      <section id="view-planner" class="view-section active" aria-label="每週餐單規劃">
+        <div class="expressive-hero">
+          <div class="hero-cta-row">
+            <div class="split-btn-group">
+              <button id="btn-generate-smart" class="split-main" type="button">
+                <span aria-hidden="true">🎲</span>
+                <span>智能安排本週</span>
+              </button>
+              <button id="btn-generate-blind" class="split-sub" type="button" title="完全純隨機盲盒">
+                <span aria-hidden="true">✨</span>
+                <span>盲盒</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-controls-stack">
+            <div class="control-row">
+              <span class="control-label">飲食模式</span>
+              <div class="chip-group" id="diet-mode-group" role="group" aria-label="飲食模式">
+                <button class="chip" type="button" data-mode="protein">💪 高蛋白減脂</button>
+                <button class="chip active" type="button" data-mode="balanced">⚖️ 均衡日常</button>
+                <button class="chip" type="button" data-mode="indulge">🥐 週末放縱</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <span class="control-label">女朋友甜度</span>
+              <div class="chip-group" id="gf-sweet-group" role="group" aria-label="女朋友甜度">
+                <button class="chip active-matcha" type="button" data-sweet="alternate">🍃🍯 交替</button>
+                <button class="chip" type="button" data-sweet="unsweetened">🍃 全走甜</button>
+                <button class="chip" type="button" data-sweet="light">🍯 全微甜</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="days-bar">
+            <div class="day-toggles" id="day-toggles" role="group" aria-label="規劃日子"></div>
+            <label class="switch-pill" for="lite-swap-checkbox">
+              <input type="checkbox" id="lite-swap-checkbox" class="switch-input" />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">⚡ 輕盈低糖替換</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="shared-ingredients-ribbon" class="shared-ribbon" aria-live="polite"></div>
+        <div id="week-grid" class="week-grid"></div>
+      </section>
+
+      <!-- VIEW 2: SHOPPING LIST -->
+      <section id="view-shopping" class="view-section" aria-label="智能分流採購清單">
+        <div class="section-banner">
+          <div class="section-banner-copy">
+            <strong>🛒 智能分流採購清單（100% 無蝦）</strong>
+            <p id="shopping-summary-sub">按本週餐單自動合併份量，撳「屋企已有」剔走現有存貨</p>
+          </div>
+          <div class="section-banner-actions">
+            <div class="chip-group" id="shop-filter-group" role="group" aria-label="採購篩選">
+              <button class="chip active" type="button" data-filter="all">全部</button>
+              <button class="chip" type="button" data-filter="need">只睇待買</button>
+            </div>
+            <button id="btn-clear-checked" class="pill-btn pill-btn-tonal" type="button">🔄 重設勾選</button>
+            <button id="btn-copy-shopping" class="pill-btn pill-btn-primary" type="button">📋 複製清單</button>
+          </div>
+        </div>
+
+        <div class="shop-columns">
+          <div class="shop-card">
+            <div class="shop-card-head">
+              <div>
+                <h3>📦 批次一：HKTVmall 網購</h3>
+                <p class="shop-sub">開餐前 2–3 日落單 · 乾貨、咖啡豆、急凍食材、紙盤</p>
+              </div>
+              <span id="hktv-count-pill" class="count-pill num">0 項</span>
+            </div>
+            <div id="shop-list-hktv"></div>
+          </div>
+
+          <div class="shop-card">
+            <div class="shop-card-head">
+              <div>
+                <h3>🥬 批次二：本地超市 / 麵包店</h3>
+                <p class="shop-sub">開餐前一晚購買 · 鮮奶、雞蛋、麵包、牛油果、新鮮蔬果</p>
+              </div>
+              <span id="super-count-pill" class="count-pill num">0 項</span>
+            </div>
+            <div id="shop-list-super"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: HEALTH & NUTRITION -->
+      <section id="view-health" class="view-section" aria-label="雙人早餐健康儀表">
+        <div class="section-banner">
+          <div class="section-banner-copy">
+            <strong>❤️ 雙人健康與防敏儀表板</strong>
+            <p>🛡️ 已鎖定 100% 無蝦過濾 · 兩位均含咖啡因 · 女朋友鎖定走甜或微甜 (≤5g)</p>
+          </div>
+          <div class="section-banner-actions">
+            <label class="switch-pill" for="lite-swap-checkbox-2">
+              <input type="checkbox" id="lite-swap-checkbox-2" class="switch-input" />
+              <span class="switch-track" aria-hidden="true"></span>
+              <span class="switch-text">⚡ 低卡阿洛酮糖 / 無糖替換</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="health-grid" id="health-dashboard"></div>
+      </section>
+
+      <!-- VIEW 4: RECIPE LIBRARY (60+ RECIPES) -->
+      <section id="view-library" class="view-section" aria-label="食譜庫">
+        <div class="library-controls">
+          <div class="search-row">
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" id="lib-search" class="search-input" placeholder="搜尋食譜或食材（如牛油果、雞胸、抹茶）..." autocomplete="off" />
+              <button id="btn-clear-search" class="search-clear" type="button" aria-label="清除搜尋" hidden>✕</button>
+            </div>
+            <button id="btn-open-add-recipe" class="pill-btn pill-btn-primary" type="button">➕ 新增</button>
+          </div>
+
+          <div class="filter-rail-wrap">
+            <div class="chip-group chip-rail" id="lib-cat-group" role="group" aria-label="食譜分類">
+              <button class="chip active" type="button" data-cat="all">全部 (60)</button>
+              <button class="chip" type="button" data-cat="food">🍳 氣炸鍋早餐 (20)</button>
+              <button class="chip" type="button" data-cat="bf">🧊 男朋友全凍飲 (20)</button>
+              <button class="chip" type="button" data-cat="gf">🍵 女朋友茶咖 (20)</button>
+              <button class="chip" type="button" data-cat="fav">❤️ 收藏</button>
+            </div>
+          </div>
+
+          <div class="filter-rail-wrap">
+            <div class="chip-group chip-rail" id="lib-tag-group" role="group" aria-label="食譜標籤">
+              <button class="chip active" type="button" data-tag="all">全部標籤</button>
+              <button class="chip" type="button" data-tag="高蛋白">💪 高蛋白</button>
+              <button class="chip" type="button" data-tag="走甜">🍃 走甜 0g</button>
+              <button class="chip" type="button" data-tag="微甜">🍯 微甜</button>
+              <button class="chip" type="button" data-tag="朱古力奶香">🍫 朱古力奶香</button>
+              <button class="chip" type="button" data-tag="甜氣泡">🫧 甜氣泡</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="recipe-grid" class="recipe-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Mini Timer Pill (visible while timer runs and modal is closed) -->
+  <button id="mini-timer-bar" class="mini-timer-bar" type="button" hidden aria-label="打開氣炸鍋同步計時器">
+    <span class="mini-timer-dot" aria-hidden="true"></span>
+    <span id="mini-timer-label">氣炸鍋倒數中</span>
+    <strong id="mini-timer-time" class="num">07:00</strong>
+    <span class="mini-timer-cta">檢視</span>
+  </button>
+
+  <!-- Floating Bottom Nav -->
+  <div class="bottom-nav-wrap">
+    <nav class="bottom-nav" aria-label="主導航列">
+      <button class="nav-item active" type="button" data-view="planner">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+        </span>
+        <span class="nav-label">每週餐單</span>
+      </button>
+
+      <button class="nav-item" type="button" data-view="shopping">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="20" r="1.5"></circle>
+            <circle cx="18" cy="20" r="1.5"></circle>
+            <path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 7H6"></path>
+          </svg>
+          <span id="nav-shop-badge" class="nav-badge num" hidden>0</span>
+        </span>
+        <span class="nav-label">智能採購</span>
+      </button>
+
+      <button class="nav-item" type="button" data-view="health">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.5s-7.5-4.8-9.3-9.2C1.2 7.8 3.6 4 7.3 4c2.1 0 3.7 1.1 4.7 2.6C13 5.1 14.6 4 16.7 4 20.4 4 22.8 7.8 21.3 11.3c-1.8 4.4-9.3 9.2-9.3 9.2Z"></path>
+          </svg>
+        </span>
+        <span class="nav-label">健康儀表</span>
+      </button>
+
+      <button class="nav-item" type="button" data-view="library">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+          </svg>
+        </span>
+        <span class="nav-label">食譜庫</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL 1: 10-MINUTE SYNC WORKFLOW & TIMER -->
+  <div id="sync-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sync-modal-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="sync-modal-title">⏱️ 10 分鐘同步製作</h2>
+        <button class="close-btn" type="button" data-close-modal="sync-modal" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="timer-card">
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 120 120" width="128" height="128" aria-hidden="true">
+            <circle class="timer-ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle id="timer-ring-progress" class="timer-ring-fg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="timer-ring-center">
+            <div class="timer-display num" id="timer-display">08:00</div>
+            <div class="timer-status-text" id="timer-phase-label">準備就緒</div>
+          </div>
+        </div>
+        <div class="timer-subtitle" id="timer-subtitle">小米氣炸鍋倒數計時器</div>
+        <div class="timer-btns">
+          <button class="pill-btn timer-btn-primary" type="button" id="timer-start-btn">▶ 開始計時</button>
+          <button class="pill-btn timer-btn-ghost" type="button" id="timer-reset-btn">↺ 重設</button>
+        </div>
+      </div>
+
+      <div id="sync-care-banner" class="care-banner"></div>
+      <div id="sync-steps-container"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: COUPLE SYNC (WHATSAPP LINK + QR CODE) & PWA INSTALL -->
+  <div id="install-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-modal-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="install-modal-title">💑 雙人同步 ＆ 裝落桌面</h2>
+        <button class="close-btn" type="button" data-close-modal="install-modal" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="sync-couple-card">
+        <div class="sync-couple-head">
+          <div>
+            <strong>⚡ 一撳即時同步俾對方（免註冊・零後端）</strong>
+            <p>完整同步本週餐單、採購勾選、屋企常備、收藏、健康目標同自訂食譜。</p>
+          </div>
+        </div>
+
+        <div id="sync-localfile-note" class="care-banner" hidden>
+          💡 目前以本地檔案（<code>file://</code>）開啟，請部署到 GitHub Pages / Vercel 後使用可點擊同步連結；亦可先用下方離線 QR Code 或同步碼傳送。
+        </div>
+
+        <div class="qr-share-row">
+          <div id="sync-qr-box" class="qr-frame" aria-label="雙人同步 QR Code"></div>
+          <div class="qr-share-actions">
+            <a id="btn-whatsapp-share" class="pill-btn pill-btn-matcha" href="#" target="_blank" rel="noopener">
+              <span>💬 WhatsApp 傳俾對方</span>
+            </a>
+            <button id="btn-copy-sync-link" class="pill-btn pill-btn-primary" type="button">
+              <span>🔗 複製同步連結</span>
+            </button>
+            <button id="btn-copy-sync-code" class="pill-btn pill-btn-tonal" type="button">
+              <span>📤 複製文字同步碼</span>
+            </button>
+          </div>
+        </div>
+
+        <details class="manual-sync-details">
+          <summary>貼上對方傳嚟嘅同步連結或文字同步碼</summary>
+          <textarea id="sync-code-box" class="sync-textarea" placeholder="貼上同步連結（#sync=...）或文字同步碼..."></textarea>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-import-sync" class="pill-btn pill-btn-matcha" type="button">📥 立即匯入同步</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="icon-preview-box">
+        <img src="./assets/icons/apple-touch-icon.png" alt="Home Café App Icon" width="66" height="66" />
+        <div>
+          <strong style="font-size:14px;">Home Café 專屬圖示已就緒</strong>
+          <p style="margin:3px 0 8px;font-size:12px;color:var(--text-sub);">已靜態配置 180×180 <code>apple-touch-icon</code>、離線 Service Worker 與全螢幕 PWA。</p>
+          <a href="./assets/icons/apple-touch-icon.png" download="home-cafe-apple-touch-icon.png" class="mini-btn" style="text-decoration:none;display:inline-flex;align-items:center;">⬇️ 下載 180×180 圖示</a>
+        </div>
+      </div>
+
+      <div class="deploy-tip-box">
+        <strong>🚀 免費無浮水印部署 ＆ iPhone 加落桌面：</strong>
+        <ul>
+          <li><strong>GitHub Pages / Vercel</strong>：直接將成個資料夾推上 GitHub Repo 或拖入 Vercel，零編譯永久免費且無平台浮水印。</li>
+          <li><strong>iPhone / iPad 全螢幕</strong>：用 Safari 打開部署網址 → 撳底部<strong>「分享」→「加入主畫面」</strong>即可當獨立 App 用。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RECIPE DETAIL & ASSIGN TO DAY -->
+  <div id="recipe-detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detail-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="detail-title">食譜詳情</h2>
+        <button class="close-btn" type="button" data-close-modal="recipe-detail-modal" aria-label="關閉">✕</button>
+      </div>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADD / EDIT CUSTOM RECIPE -->
+  <div id="add-recipe-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="add-recipe-modal-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="add-recipe-modal-title">➕ 新增自訂食譜</h2>
+        <button class="close-btn" type="button" data-close-modal="add-recipe-modal" aria-label="關閉">✕</button>
+      </div>
+      <form id="custom-recipe-form" class="form-grid">
+        <input type="hidden" id="edit-recipe-id" value="" />
+        <div class="full">
+          <label for="new-cat">類別</label>
+          <select id="new-cat" required>
+            <option value="food">🍳 小米氣炸鍋早餐（雙人份・≤10分鐘・無蝦）</option>
+            <option value="bf">🧊 男朋友全凍飲（含咖啡因・無酒精・無蝦）</option>
+            <option value="gf">🍵 女朋友抹茶／茶咖（走甜0g或微甜≤5g・含咖啡因）</option>
+          </select>
+        </div>
+        <div id="custom-rule-hint" class="full rule-hint-banner"></div>
+        <div class="full">
+          <label for="new-name">食譜名稱</label>
+          <input type="text" id="new-name" placeholder="例如：氣炸黑椒牛肉貝果 / 走甜凍焙茶拿鐵" required />
+        </div>
+        <div>
+          <label for="new-tag">標籤 / 甜度</label>
+          <input type="text" id="new-tag" placeholder="高蛋白 / 走甜 / 微甜 / 朱古力奶香" required />
+        </div>
+        <div>
+          <label for="new-device">設備設定（溫度時間 / 咖啡模式）</label>
+          <input type="text" id="new-device" placeholder="例如：180°C · 6分鐘 / Cold Brew" required />
+        </div>
+        <div>
+          <label for="new-kcal">每人熱量 (kcal)</label>
+          <input type="number" id="new-kcal" min="0" value="250" required />
+        </div>
+        <div>
+          <label for="new-protein">每人蛋白質 (g)</label>
+          <input type="number" id="new-protein" min="0" value="14" required />
+        </div>
+        <div>
+          <label for="new-sugar">添加糖 (g)</label>
+          <input type="number" id="new-sugar" min="0" max="50" value="0" required />
+        </div>
+        <div>
+          <label for="new-caffeine">咖啡因 (mg，早餐填 0)</label>
+          <input type="number" id="new-caffeine" min="0" value="85" required />
+        </div>
+        <div class="full" id="gf-temp-support-row" hidden>
+          <label class="switch-pill" for="new-supports-temp" style="width:100%;justify-content:space-between;">
+            <span class="switch-text">支援熱飲／凍飲切換（非氣泡冷萃款可開啟）</span>
+            <input type="checkbox" id="new-supports-temp" class="switch-input" checked />
+            <span class="switch-track" aria-hidden="true"></span>
+          </label>
+        </div>
+        <div class="full">
+          <label for="new-ingredients">材料（逗號分隔，自動加入採購清單，嚴禁蝦類）</label>
+          <input type="text" id="new-ingredients" placeholder="例如：原味貝果, 煙三文魚, 雞蛋" required />
+        </div>
+        <div class="full">
+          <label for="new-steps">做法說明</label>
+          <textarea id="new-steps" rows="3" placeholder="輸入製作步驟（抹茶粉／朱古力醬／汽水只可於杯內混合）..." required></textarea>
+        </div>
+        <div id="custom-validation-error" class="full validation-error" hidden></div>
+        <div class="full" style="margin-top:4px;">
+          <button type="submit" id="btn-save-custom" class="pill-btn pill-btn-primary" style="width:100%;justify-content:center;padding:13px;">💾 儲存至食譜庫</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: INCOMING SYNC LINK CONFIRMATION -->
+  <div id="incoming-sync-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="incoming-sync-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="incoming-sync-title">💌 收到另一半嘅 Home Café 同步餐單</h2>
+        <button class="close-btn" type="button" data-close-modal="incoming-sync-modal" aria-label="關閉">✕</button>
+      </div>
+      <div id="incoming-sync-summary" class="incoming-summary-box"></div>
+      <div class="incoming-actions">
+        <button id="btn-confirm-incoming-sync" class="pill-btn pill-btn-matcha" type="button">✅ 立即套用並同步</button>
+        <button class="pill-btn pill-btn-tonal" type="button" data-close-modal="incoming-sync-modal">保留我而家嘅設定</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

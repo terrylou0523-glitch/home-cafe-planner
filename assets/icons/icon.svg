@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="hcBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B231A" />
+      <stop offset="52%" stop-color="#5A3B31" />
+      <stop offset="100%" stop-color="#2B6549" />
+    </linearGradient>
+    <clipPath id="hcGlassInner">
+      <path d="M42 39 H86 L80.5 97 A6 6 0 0 1 74.5 102 H53.5 A6 6 0 0 1 47.5 97 Z" />
+    </clipPath>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#hcBg)" />
+  <circle cx="64" cy="68" r="46" fill="#FDF8F5" fill-opacity="0.10" />
+  <path d="M70 72 L87 22" stroke="#DF6B45" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M39 36 H89 L83 98 A9 9 0 0 1 74 106 H54 A9 9 0 0 1 45 98 Z" fill="#FDF8F5" fill-opacity="0.95" />
+  <g clip-path="url(#hcGlassInner)">
+    <rect x="38" y="48" width="52" height="58" fill="#F6EADC" />
+    <path d="M38 78 Q51 74 64 78 T90 78 V106 H38 Z" fill="#5E3A2C" />
+    <path d="M38 89 Q51 86 64 89 T90 89 V106 H38 Z" fill="#43281D" />
+    <path d="M38 50 Q51 47 64 50 T90 50 V63 Q77 66 64 63 T38 63 Z" fill="#398457" />
+    <rect x="47" y="44" width="13" height="13" rx="3" transform="rotate(-12 53 50)" fill="#FFFFFF" fill-opacity="0.72" />
+    <rect x="65" y="46" width="12" height="12" rx="3" transform="rotate(14 71 52)" fill="#FFFFFF" fill-opacity="0.68" />
+    <path d="M70 72 L82 37" stroke="#DF6B45" stroke-width="4.5" stroke-opacity="0.65" stroke-linecap="round" />
+  </g>
+  <rect x="38.5" y="35.5" width="51" height="3.2" rx="1.6" fill="#FFFFFF" fill-opacity="0.9" />
+</svg>
