@@ -6,7 +6,11 @@ export const FOOD_RECIPES = [
     device: '170°C · 7分鐘', mins: 7, kcal: 295, protein: 16, carbs: 26, fat: 13, sugar: 2,
     liteSwap: {
       name: '全麥厚多士芝士流心蛋', kcal: 270, protein: 17, sugar: 1,
-      replacements: [['厚切方包', '全麥厚方包']]
+      replacements: [['厚切方包', '全麥厚方包']],
+      steps: '全麥厚方包壓出蛋窩，鋪芝士碎及火腿粒，打入雞蛋，再以 170°C 氣炸 7 分鐘。',
+      guide: {
+        1: { title: '全麥厚方包壓出蛋窩', detail: '將 2 片全麥厚方包平放喺紙盤，用匙背輕壓中央，壓出約 6cm 寬、1cm 深嘅凹位，保留包邊。' }
+      }
     },
     ingredients: ['厚切方包', '雞蛋', '雙色芝士碎', '火腿片'],
     portions: ['厚切方包 2 片（約 2.5cm 厚）', '雞蛋 2 隻（室溫更易熟）', '雙色芝士碎 30g', '火腿片 2 片（切 1cm 細丁）'],
@@ -38,7 +42,16 @@ export const FOOD_RECIPES = [
     device: '160°C · 5分鐘', mins: 5, kcal: 365, protein: 13, carbs: 30, fat: 21, sugar: 4,
     liteSwap: {
       name: '酸種多士夾芝士火腿', kcal: 265, protein: 15, sugar: 1,
-      replacements: [['急凍牛角包', '酸種麵包']]
+      replacements: [['急凍牛角包', '酸種麵包']],
+      portionOverrides: { '酸種麵包': '2 大片（各切半，共 4 片）' },
+      steps: '酸種麵包切半，每兩片夾入火腿同芝士，160°C 氣炸約 5 分鐘至香脆。',
+      guide: {
+        1: { title: '酸種麵包切半', detail: '將 2 大片酸種麵包分別切半，兩片一組，做成 2 份三文治。' },
+        2: { title: '夾餡後氣炸', detail: '每份夾入 1 片芝士同 1 片火腿，輕壓後放喺紙盤，以 160°C 氣炸約 5 分鐘。第 3 分鐘開始留意上色。' },
+        3: { title: '檢查包邊', detail: '見芝士微融、包邊金黃香脆就可以取出，薄片可以提早出爐。' },
+        4: { title: '切開上碟', detail: '略放涼 30 秒，等芝士稍為定型先切件。' }
+      },
+      tips: '揀切面較平整、氣孔細嘅酸種麵包，芝士融化後較易留喺包入面。'
     },
     ingredients: ['急凍牛角包', '芝士片', '火腿片'],
     portions: ['急凍牛角包 2 個（預烤酥皮款）', '芝士片 2 片（對半切）', '火腿片 2 片（對摺）'],
@@ -70,7 +83,11 @@ export const FOOD_RECIPES = [
     device: '170°C · 9分鐘', mins: 9, kcal: 340, protein: 14, carbs: 38, fat: 14, sugar: 9,
     liteSwap: {
       name: '阿洛酮糖布丁乳酪多士', kcal: 285, protein: 14, sugar: 3,
-      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']],
+      steps: '雞蛋、希臘乳酪同 1.5 茶匙阿洛酮糖漿拌勻，倒入壓凹嘅厚多士，放上藍莓，170°C 氣炸 9 分鐘。',
+      guide: {
+        1: { title: '拌勻乳酪蛋漿', detail: '碗內打散 1 隻雞蛋，加入 80g 希臘乳酪同 1.5 茶匙阿洛酮糖漿，拌至順滑。' }
+      }
     },
     ingredients: ['厚切方包', '雞蛋', '希臘乳酪', '蜜糖', '藍莓'],
     portions: ['厚切方包 2 片', '雞蛋 1 隻（全蛋打散）', '希臘乳酪 80g（約 3 大湯匙）', '蜜糖 1.5 茶匙', '藍莓 25–30g（約 16 粒）'],
@@ -284,7 +301,15 @@ export const FOOD_RECIPES = [
     device: '180°C · 6分鐘', mins: 6, kcal: 335, protein: 9, carbs: 48, fat: 12, sugar: 11,
     liteSwap: {
       name: '無糖可可香蕉全麥口袋多士', kcal: 265, protein: 10, sugar: 4,
-      replacements: [['厚切方包', '全麥方包'], ['好時朱古力醬', '無糖可可粉']]
+      replacements: [['厚切方包', '全麥方包'], ['好時朱古力醬', '無糖可可粉']],
+      portionOverrides: { '香蕉': '1 隻（揀熟透嘅，去皮壓蓉）', '無糖可可粉': '1 湯匙' },
+      steps: '香蕉蓉拌勻無糖可可粉，夾入全麥方包壓實四邊，180°C 氣炸 6 分鐘，中途翻面。',
+      guide: {
+        1: { title: '拌可可香蕉蓉', detail: '將 1 隻熟香蕉壓成蓉，篩入 1 湯匙無糖可可粉拌至冇乾粉。分別鋪喺 2 片全麥方包中央，四邊各留約 1.5cm。' },
+        2: { title: '封好兩份口袋多士', detail: '每份蓋上另 1 片全麥方包，沿邊掃少少水，用叉齒壓實四邊。' },
+        4: { title: '斜切上碟', detail: '出爐靜置 1 分鐘，等可可香蕉餡稍涼先斜切。' }
+      },
+      tips: '先將香蕉壓滑再分次拌入可可粉，餡料會較均勻，亦容易封口。'
     },
     ingredients: ['厚切方包', '香蕉', '好時朱古力醬'],
     portions: ['厚切方包 4 片（做成 2 份口袋多士）', '熟香蕉 1 隻（切片）', '好時朱古力醬 2 茶匙（或無糖可可粉 1 湯匙）'],
@@ -316,7 +341,12 @@ export const FOOD_RECIPES = [
     device: '180°C · 5分鐘', mins: 5, kcal: 305, protein: 26, carbs: 29, fat: 8, sugar: 3,
     liteSwap: {
       name: '希臘乳酪雞胸菠菜全麥三文治', kcal: 280, protein: 28, sugar: 1,
-      replacements: [['蜂蜜芥末醬', '希臘乳酪']]
+      replacements: [['蜂蜜芥末醬', '希臘乳酪']],
+      steps: '慢煮雞胸拌希臘乳酪，同菠菜、芝士片一齊夾入全麥厚方包，180°C 氣炸 5 分鐘。',
+      guide: {
+        1: { title: '雞胸拌希臘乳酪', detail: '將 120g 即食慢煮雞胸撕絲，拌入 1.5 湯匙希臘乳酪。分成兩份，鋪喺全麥厚方包上，加芝士片同抹乾嘅菠菜。' }
+      },
+      tips: '先瀝走乳酪表面嘅水份，三文治烘完會更脆。'
     },
     ingredients: ['全麥厚方包', '即食慢煮雞胸肉', '嫩菠菜', '蜂蜜芥末醬', '芝士片'],
     portions: ['全麥厚方包 4 片（或 2 厚片對半切）', '即食慢煮雞胸肉 120g（切片或撕絲）', '嫩菠菜 1 小把（抹乾）', '蜂蜜芥末醬 1.5 湯匙', '芝士片 2 片'],
@@ -348,7 +378,15 @@ export const FOOD_RECIPES = [
     device: '180°C · 5分鐘', mins: 5, kcal: 335, protein: 20, carbs: 38, fat: 11, sugar: 3,
     liteSwap: {
       name: '希臘乳酪煙三文魚蔥香貝果', kcal: 290, protein: 22, sugar: 2,
-      replacements: [['忌廉芝士', '希臘乳酪']]
+      replacements: [['忌廉芝士', '希臘乳酪']],
+      portionOverrides: { '希臘乳酪': '50g（瀝走多餘水份）' },
+      steps: '貝果 180°C 氣炸 5 分鐘，略放涼後抹上蔥花希臘乳酪，鋪煙三文魚同擠檸檬汁。',
+      guide: {
+        1: { title: '拌蔥花希臘乳酪', detail: '青蔥洗淨抹乾，切成幼蔥花，拌入 50g 瀝乾嘅希臘乳酪。' },
+        2: { title: '烘脆貝果', detail: '貝果切半，切面朝上放喺紙盤，180°C 氣炸 5 分鐘至邊位金黃。' },
+        3: { title: '鋪乳酪同煙三文魚', detail: '貝果出爐放暖 30 秒，抹上蔥花乳酪，再鋪煙三文魚。' }
+      },
+      tips: '乳酪保持冰涼，上碟前先抹，貝果就唔易變腍。'
     },
     ingredients: ['原味貝果', '煙三文魚', '忌廉芝士', '鮮青蔥', '新鮮檸檬'],
     portions: ['原味貝果 2 個（橫切開兩半）', '煙三文魚 80g', '忌廉芝士 50g（室溫軟化）', '鮮青蔥 1 條（切幼蔥花）', '新鮮檸檬 1/4 個'],
@@ -380,7 +418,12 @@ export const FOOD_RECIPES = [
     device: '180°C · 6分鐘', mins: 6, kcal: 280, protein: 11, carbs: 42, fat: 6, sugar: 8,
     liteSwap: {
       name: '肉桂蘋果阿洛酮糖脆酸種多士', kcal: 245, protein: 11, sugar: 3,
-      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']],
+      steps: '蘋果片拌玉桂粉同阿洛酮糖漿，鋪上抹咗希臘乳酪嘅酸種麵包，180°C 氣炸 6 分鐘。',
+      guide: {
+        1: { title: '蘋果切薄片調味', detail: '蘋果去核切成約 3mm 薄片，先拌入 1 茶匙阿洛酮糖漿同玉桂粉。' },
+        3: { title: '鋪蘋果片烘烤', detail: '將蘋果片排喺多士上，淋餘下半茶匙阿洛酮糖漿，180°C 氣炸 6 分鐘至蘋果軟身。' }
+      }
     },
     ingredients: ['酸種麵包', '蘋果', '希臘乳酪', '玉桂粉', '蜜糖'],
     portions: ['酸種麵包 2 片', '脆甜蘋果 1 個（去核切 3mm 薄片）', '希臘乳酪 80g', '玉桂粉 1/2 茶匙', '蜜糖 1.5 茶匙'],
@@ -412,7 +455,14 @@ export const FOOD_RECIPES = [
     device: '160°C · 5分鐘', mins: 5, kcal: 355, protein: 11, carbs: 41, fat: 16, sugar: 8,
     liteSwap: {
       name: '宇治抹茶紅豆全麥厚多士', kcal: 265, protein: 12, sugar: 5,
-      replacements: [['急凍牛角包', '全麥厚方包']]
+      replacements: [['急凍牛角包', '全麥厚方包']],
+      portionOverrides: { '全麥厚方包': '2 片' },
+      steps: '全麥厚方包 160°C 氣炸約 5 分鐘，塗上抹茶希臘乳酪，鋪低糖紅豆蓉，再篩抹茶粉。',
+      guide: {
+        1: { title: '烘香全麥厚方包', detail: '將 2 片全麥厚方包平放喺紙盤，160°C 氣炸約 5 分鐘。第 3 分鐘開始留意上色，邊位香脆即可取出。' },
+        3: { title: '抹乳酪再鋪紅豆蓉', detail: '多士略放涼 30 秒，將抹茶乳酪平均抹喺兩片多士上，每片鋪 1 湯匙低糖紅豆蓉。' },
+        4: { title: '篩抹茶粉', detail: '用小茶篩將餘下 0.5g 無糖抹茶粉薄薄篩喺兩片多士面。' }
+      }
     },
     ingredients: ['急凍牛角包', '辻利即溶無糖宇治抹茶粉', '低糖紅豆蓉', '希臘乳酪'],
     portions: ['急凍牛角包 2 個', '辻利即溶無糖宇治抹茶粉 2g', '低糖紅豆蓉 2 湯匙（約 40g）', '希臘乳酪 60g'],
@@ -430,7 +480,11 @@ export const FOOD_RECIPES = [
     device: '180°C · 6分鐘', mins: 6, kcal: 310, protein: 22, carbs: 27, fat: 12, sugar: 2,
     liteSwap: {
       name: '全麥蘑菇菠菜吞拿魚焗多士', kcal: 285, protein: 23, sugar: 1,
-      replacements: [['厚切方包', '全麥厚方包']]
+      replacements: [['厚切方包', '全麥厚方包']],
+      steps: '吞拿魚拌蘑菇、菠菜同一半芝士碎，鋪上全麥厚方包，撒餘下芝士碎，180°C 氣炸 6 分鐘。',
+      guide: {
+        2: { title: '全麥厚方包鋪餡', detail: '輕壓 2 片全麥厚方包中央，平均鋪上混合餡料，預留少少包邊。' }
+      }
     },
     ingredients: ['厚切方包', '水浸吞拿魚', '鮮蘑菇', '嫩菠菜', '雙色芝士碎'],
     portions: ['厚切方包 2 片', '水浸吞拿魚 1 細罐（擠乾水）', '鮮蘑菇 3 粒（切粒）', '嫩菠菜 30g（切碎）', '雙色芝士碎 35g'],
@@ -490,7 +544,12 @@ export const FOOD_RECIPES = [
     device: '175°C · 5分鐘', mins: 5, kcal: 330, protein: 12, carbs: 43, fat: 12, sugar: 10,
     liteSwap: {
       name: '輕盈阿洛酮糖藍莓乳酪脆格仔餅', kcal: 295, protein: 12, sugar: 4,
-      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']],
+      steps: '急凍格仔餅 175°C 氣炸 5 分鐘，鋪希臘乳酪同藍莓，淋阿洛酮糖漿。',
+      guide: {
+        4: { title: '鋪藍莓乳酪', detail: '格仔餅出爐，分別鋪上希臘乳酪同藍莓，兩份合共淋 1.5 茶匙阿洛酮糖漿。' }
+      },
+      tips: '食之前先淋糖漿，格仔餅會保持香脆。'
     },
     ingredients: ['急凍格仔餅', '希臘乳酪', '藍莓', '蜜糖'],
     portions: ['急凍格仔餅 (Waffle) 2–4 塊（每人 1–2 塊）', '希臘乳酪 100g', '新鮮藍莓 40g', '蜜糖 1.5 茶匙'],
@@ -522,7 +581,12 @@ export const FOOD_RECIPES = [
     device: '180°C · 6分鐘', mins: 6, kcal: 360, protein: 20, carbs: 38, fat: 14, sugar: 3,
     liteSwap: {
       name: '希臘乳酪煙鴨胸牛油果貝果', kcal: 315, protein: 22, sugar: 2,
-      replacements: [['忌廉芝士', '希臘乳酪']]
+      replacements: [['忌廉芝士', '希臘乳酪']],
+      portionOverrides: { '希臘乳酪': '45g（瀝走多餘水份）' },
+      steps: '貝果切半連煙鴨胸片 180°C 氣炸 6 分鐘，出爐抹希臘乳酪，配牛油果片。',
+      guide: {
+        3: { title: '抹希臘乳酪', detail: '貝果放至微暖，將 45g 瀝乾嘅希臘乳酪平均抹喺兩個貝果上。' }
+      }
     },
     ingredients: ['原味貝果', '即食煙鴨胸', '牛油果', '忌廉芝士'],
     portions: ['原味貝果 2 個（橫切開兩半）', '即食煙鴨胸 80g（切薄片）', '熟牛油果 1/2 個（切片）', '忌廉芝士 45g（室溫軟化）'],
@@ -540,7 +604,11 @@ export const FOOD_RECIPES = [
     device: '170°C · 7分鐘', mins: 7, kcal: 325, protein: 15, carbs: 32, fat: 15, sugar: 4,
     liteSwap: {
       name: '全麥海苔肉鬆流心蛋多士', kcal: 300, protein: 16, sugar: 3,
-      replacements: [['厚切方包', '全麥厚方包']]
+      replacements: [['厚切方包', '全麥厚方包']],
+      steps: '全麥厚方包壓凹，圍芝士圈再打蛋，170°C 氣炸 7 分鐘，出爐撒海苔肉鬆。',
+      guide: {
+        1: { title: '全麥厚方包壓窩', detail: '將 2 片全麥厚方包放喺紙盤，用匙背壓出約 1cm 深凹位，沿邊鋪雙色芝士碎。' }
+      }
     },
     ingredients: ['厚切方包', '雞蛋', '海苔肉鬆', '雙色芝士碎'],
     portions: ['厚切方包 2 片', '雞蛋 2 隻', '海苔肉鬆 3 湯匙（約 25g）', '雙色芝士碎 25g'],
@@ -656,7 +724,14 @@ export const FOOD_RECIPES = [
     device: '160°C · 5分鐘', mins: 5, kcal: 345, protein: 9, carbs: 38, fat: 18, sugar: 10,
     liteSwap: {
       name: '希臘乳酪士多啤梨低糖牛角包', kcal: 295, protein: 11, sugar: 5,
-      replacements: [['忌廉芝士', '希臘乳酪'], ['蜜糖', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['忌廉芝士', '希臘乳酪'], ['蜜糖', '清淨園低卡阿洛酮糖漿']],
+      portionOverrides: { '希臘乳酪': '45g（瀝走多餘水份）' },
+      steps: '牛角包 160°C 氣炸 5 分鐘，橫切抹希臘乳酪，夾士多啤梨片，淋阿洛酮糖漿。',
+      guide: {
+        2: { title: '預備乳酪同士多啤梨', detail: '士多啤梨去蒂、抹乾、切片。瀝走希臘乳酪表面嘅水份，輕拌至順滑。' },
+        3: { title: '橫切抹乳酪', detail: '牛角包出爐略放涼 30 秒，橫切開口，將 45g 希臘乳酪分兩份抹入。' },
+        4: { title: '夾士多啤梨片', detail: '排好士多啤梨片，兩個牛角包合共淋 1.5 茶匙阿洛酮糖漿。' }
+      }
     },
     ingredients: ['急凍牛角包', '士多啤梨', '忌廉芝士', '蜜糖'],
     portions: ['急凍牛角包 2 個', '新鮮士多啤梨 4–5 粒（洗淨抹乾切粒／片）', '忌廉芝士 45g（室溫軟化）', '蜜糖 1.5 茶匙'],
@@ -730,7 +805,11 @@ export const FOOD_RECIPES = [
     device: '175°C · 8分鐘', mins: 8, kcal: 335, protein: 12, carbs: 49, fat: 10, sugar: 10,
     liteSwap: {
       name: '全麥玉桂香蕉奶蛋西多士', kcal: 305, protein: 13, sugar: 8,
-      replacements: [['厚切方包', '全麥厚方包']]
+      replacements: [['厚切方包', '全麥厚方包']],
+      steps: '全麥厚方包浸玉桂鮮奶蛋漿，175°C 氣炸 8 分鐘，第 4 分鐘反面並鋪香蕉片同烤。',
+      guide: {
+        2: { title: '全麥厚方包浸蛋漿', detail: '將 2 片全麥厚方包對角切半，每面浸蛋漿約 10 秒，放喺紙盤以 175°C 先氣炸 4 分鐘。' }
+      }
     },
     ingredients: ['厚切方包', '雞蛋', '全脂鮮奶', '香蕉', '玉桂粉'],
     portions: ['厚切方包 2 片（每片對角切半共 4 塊）', '雞蛋 2 隻', '全脂鮮奶 50ml', '熟香蕉 1 隻（切片）', '玉桂粉 1/2 茶匙'],
