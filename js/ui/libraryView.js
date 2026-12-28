@@ -1,4 +1,4 @@
-import { state, getAllRecipes, saveState } from '../state.js';
+import { state, getAllRecipes, getEffectiveItem, saveState } from '../state.js';
 import { getNormalizedSteps } from '../recipes.js';
 import { escapeHtml } from './utils.js';
 
@@ -36,7 +36,7 @@ export function renderLibraryView() {
 
   if (clearBtn) clearBtn.hidden = rawQuery.length === 0;
 
-  const all = getAllRecipes();
+  const all = getAllRecipes().map((recipe) => getEffectiveItem(recipe));
   const favCount = all.filter((r) => state.favorites?.[r.id]).length;
 
   const setChipLabel = (cat, text) => {
@@ -97,6 +97,7 @@ export function renderLibraryView() {
               <div class="badge-row">
                 <span class="badge">${catLabel}</span>
                 <span class="badge ${tagClass}">${escapeHtml(r.tag)}</span>
+                ${r.isSwapped ? '<span class="badge badge-amber">⚡ 輕盈替換</span>' : ''}
                 ${isCustom ? '<span class="badge badge-amber">✨ 自訂</span>' : ''}
               </div>
               <button class="fav-btn" type="button" data-action="toggle-fav" data-id="${escapeHtml(r.id)}" aria-label="收藏 ${escapeHtml(r.name)}">${isFav ? '❤️' : '🤍'}</button>

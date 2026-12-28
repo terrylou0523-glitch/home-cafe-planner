@@ -172,7 +172,9 @@ export function openSyncModal(dayKey) {
   document.getElementById('sync-care-banner').innerHTML = careParts.join(' ');
 
   const cupPrepNotes = [];
-  if (bf.needsHotMelt) {
+  if (bf.isSwapped && bf.steps) {
+    cupPrepNotes.push(`男朋友凍飲按以下次序準備，${escapeHtml(bf.steps).replace(/。$/, "")}`);
+  } else if (bf.needsHotMelt) {
     cupPrepNotes.push('男朋友朱古力杯先落可可粉／朱古力醬於杯底，待陣間用熱 Espresso 徹底沖溶先加冰，避免結塊');
   } else {
     cupPrepNotes.push(`男朋友高杯先落大粒冰塊同杯底材料（${bf.name}）`);
@@ -301,7 +303,11 @@ export function openRecipeDetailModal(id, onAfterAction) {
 
   const equipHints = [];
   if (r.cat === 'food') equipHints.push('墊無漂白氣炸鍋紙盤');
-  if (r.needsHotMelt) equipHints.push('先用熱 Espresso 沖溶可可／朱古力醬再加冰');
+  if (r.needsHotMelt) {
+    equipHints.push(r.isSwapped
+      ? '先按步驟喺杯內拌勻可可粉，再加冰'
+      : '先用熱 Espresso 沖溶可可／朱古力醬再加冰');
+  }
   if (r.needsWhisk) equipHints.push('用迷你電動攪拌棒於杯內打勻茶粉');
   if (r.usesMilkCarafe) equipHints.push('用完奶壺即按 Clean');
 
@@ -311,7 +317,7 @@ export function openRecipeDetailModal(id, onAfterAction) {
     <div class="badge-row num" style="margin-bottom:12px;">
       <span class="badge badge-green">${escapeHtml(r.tag)}</span>
       <span class="badge">${escapeHtml(r.device)}</span>
-      ${r.isSwapped ? '<span class="badge badge-amber">⚡ 已套用輕盈替換</span>' : ''}
+      ${r.isSwapped ? '<span class="badge badge-amber">⚡ 已套用輕盈替換，營養值為估算</span>' : ''}
       <span class="badge">${r.kcal} kcal</span>
       <span class="badge">蛋白 ${r.protein}g</span>
       <span class="badge">糖 ${r.sugar}g</span>

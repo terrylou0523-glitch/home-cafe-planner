@@ -87,11 +87,29 @@ export function getEffectiveRecipe(recipe, liteSwap) {
     swapNotes.push(`加入 ${swap.altIng}`);
   }
 
-  if (swapNotes.length === 0 && swap.name && swap.name !== recipe.name) {
+  // Match by ingredient name, not by array position. Some recipes list the
+  // portions in preparation order rather than shopping-list order.
+  for (const [ingredient, amount] of Object.entries(swap.portionOverrides || {})) {
+    if (!nextPortions || !nextIngredients.includes(ingredient)) continue;
+    const index = nextPortions.findIndex((line) => line.includes(ingredient));
+    const line = `${ingredient} ${amount}`;
+    if (index < 0) nextPortions.push(line);
+    else nextPortions[index] = line;
+  }
+
+  if (swap.note) {
+    swapNotes.push(swap.note);
+  } else if (swapNotes.length === 0 && swap.name && swap.name !== recipe.name) {
     swapNotes.push('已調整果汁／糖漿比例作減糖處理');
   }
 
-  const needsHotMelt = nextIngredients.some((ing) =>
+  // Guide numbers match the visible steps. Preserve their times and any
+  // unaffected instructions, without editing the original recipe in place.
+  const detailedSteps = recipe.detailedSteps?.map((step, index) => ({
+    ...step,
+    ...swap.guide?.[index + 1]
+  }));
+  const needsHotMelt = recipe.cat !== 'food' && nextIngredients.some((ing) =>
     /朱古力醬|可可粉|白朱古力/i.test(ing)
   );
 
@@ -103,6 +121,9 @@ export function getEffectiveRecipe(recipe, liteSwap) {
     sugar: swap.sugar ?? recipe.sugar,
     ingredients: nextIngredients,
     portions: nextPortions || recipe.portions,
+    steps: swap.steps ?? recipe.steps,
+    detailedSteps,
+    tips: swap.tips ?? recipe.tips,
     needsHotMelt,
     isSwapped: true,
     swapNotes

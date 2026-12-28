@@ -9,7 +9,13 @@ export const BF_RECIPES = [
     liteSwap: {
       name: '低卡可可海鹽凍奶蓋摩卡', kcal: 105, protein: 7, sugar: 5,
       replacements: [['好時朱古力醬', '無糖可可粉']],
-      addIng: ['清淨園低卡阿洛酮糖漿']
+      addIng: ['清淨園低卡阿洛酮糖漿'],
+      portionOverrides: { '無糖可可粉': '1 茶匙（約 3g）', '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '用熱 Espresso 拌勻無糖可可粉同阿洛酮糖漿，加冰，打入凍奶泡再撒海鹽。',
+      guide: {
+        1: { title: '拌勻可可咖啡底', detail: '杯內篩入 1 茶匙無糖可可粉，加 1 茶匙阿洛酮糖漿。先用少量熱 Espresso 拌成滑糊，再倒入餘下咖啡拌勻，全杯共用 1 份 Espresso。' }
+      },
+      tips: '可可粉只放喺杯內，先拌成糊再加冰，杯底就唔易有粉粒。'
     },
     ingredients: ['illy 中焙咖啡豆', '好時朱古力醬', '全脂鮮奶', '海鹽', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（約 40ml）', '好時朱古力醬 15g（約 1 湯匙）', '全脂鮮奶 140ml（入 Cool 凍奶壺）', '海鹽 1 小撮（約 0.3g）', '大粒冰塊 5–6 粒（七分滿）'],
@@ -28,7 +34,12 @@ export const BF_RECIPES = [
     kcal: 195, protein: 4, carbs: 26, fat: 8, sugar: 16, caffeine: 85,
     liteSwap: {
       name: '輕盈雙重可可燕麥凍拿鐵', kcal: 135, protein: 4, sugar: 7,
-      replacements: [['好時朱古力醬', '無糖可可粉']]
+      replacements: [['好時朱古力醬', '無糖可可粉']],
+      portionOverrides: { '無糖可可粉': '1 茶匙（約 3g）' },
+      steps: '無糖可可粉用熱 Espresso 拌勻，加冰，再打入燕麥凍奶泡，撒上黑朱古力碎。',
+      guide: {
+        2: { title: '用熱 Espresso 拌可可粉', detail: '杯底篩入 1 茶匙無糖可可粉。將 1 份熱 Espresso 分兩次加入，先拌成糊，再攪至順滑。' }
+      }
     },
     ingredients: ['illy 中焙咖啡豆', '好時朱古力醬', 'Oatly 咖啡師燕麥奶', '排裝黑朱古力', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（約 40ml）', '好時朱古力醬 15g（約 1 湯匙）', 'Oatly 咖啡師燕麥奶 150ml（入 Cool 奶壺）', '85% 排裝黑朱古力 1 小格（約 5g 刨碎）', '大粒冰塊 5–6 粒'],
@@ -47,7 +58,13 @@ export const BF_RECIPES = [
     kcal: 110, protein: 0, carbs: 27, fat: 0, sugar: 25, caffeine: 95,
     liteSwap: {
       name: '微甜蘋果氣泡冷萃 (半份果汁+梳打)', kcal: 58, protein: 0, sugar: 12,
-      addIng: ['無糖梳打水']
+      addIng: ['無糖梳打水'],
+      portionOverrides: { 'Appletiser 有氣蘋果汁': '80ml（雪凍）', '無糖梳打水': '80ml（雪凍）' },
+      steps: '冰杯倒入 80ml Appletiser 有氣蘋果汁同 80ml 無糖梳打水，再喺冰面萃取 Cold Brew。',
+      guide: {
+        2: { title: '果汁同梳打各半', detail: '沿杯壁倒入 80ml 雪凍 Appletiser 有氣蘋果汁，再慢慢加入 80ml 無糖梳打水，預留位置俾冷萃。' }
+      },
+      note: '蘋果汁減半，改用 80ml 果汁配 80ml 無糖梳打水'
     },
     ingredients: ['illy 中焙咖啡豆', 'Appletiser 有氣蘋果汁', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍 Appletiser 有氣蘋果汁 160ml', '大粒冰塊 6 粒（滿杯）'],
@@ -81,7 +98,12 @@ export const BF_RECIPES = [
     kcal: 85, protein: 0, carbs: 21, fat: 0, sugar: 19, caffeine: 95,
     liteSwap: {
       name: '零糖白桃氣泡冷萃', kcal: 8, protein: 0, sugar: 0,
-      replacements: [['白桃味氣泡水', '無糖白桃氣泡水']]
+      replacements: [['白桃味氣泡水', '無糖白桃氣泡水']],
+      steps: '高杯放冰，沿杯邊慢慢倒入 170ml 無糖白桃氣泡水，再萃取 1 份 Cold Brew。',
+      guide: {
+        2: { title: '加入無糖白桃氣泡水', detail: '微微傾斜高杯，沿杯壁慢慢倒入 170ml 雪凍無糖白桃氣泡水。' }
+      },
+      tips: '氣泡水雪凍先開，沿杯邊倒可以保留多啲氣泡。'
     },
     ingredients: ['illy 中焙咖啡豆', '白桃味氣泡水', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍白桃味氣泡水 170ml', '大粒冰塊 6 粒'],
@@ -100,7 +122,11 @@ export const BF_RECIPES = [
     kcal: 95, protein: 0, carbs: 24, fat: 0, sugar: 23, caffeine: 95,
     liteSwap: {
       name: '無糖雪碧青檸冷萃', kcal: 8, protein: 0, sugar: 0,
-      replacements: [['雪碧', '無糖雪碧']]
+      replacements: [['雪碧', '無糖雪碧']],
+      steps: '高杯加冰同青檸，沿杯邊倒入 160ml 無糖雪碧，再喺冰面萃取 Cold Brew。',
+      guide: {
+        2: { title: '慢慢倒入無糖雪碧', detail: '沿杯內側倒入 160ml 冰凍無糖雪碧，留位俾冷萃。汽水只可以倒入杯內。' }
+      }
     },
     ingredients: ['illy 中焙咖啡豆', '雪碧', '新鮮青檸', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍雪碧 160ml', '新鮮青檸 2 片（另擠少許汁）', '大粒冰塊 6 粒'],
@@ -133,7 +159,13 @@ export const BF_RECIPES = [
     device: 'Cold Brew 冷萃模式', usesMilkCarafe: false,
     kcal: 45, protein: 0, carbs: 11, fat: 0, sugar: 8, caffeine: 95,
     liteSwap: {
-      name: '阿洛酮糖西西里氣泡冷萃', kcal: 12, protein: 0, sugar: 0
+      name: '阿洛酮糖西西里氣泡冷萃', kcal: 12, protein: 0, sugar: 0,
+      portionOverrides: { '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '20ml 檸檬汁拌 1 茶匙阿洛酮糖漿，加冰同 160ml 無糖梳打水，再萃取 Cold Brew。',
+      guide: {
+        1: { title: '調檸檬糖漿底', detail: '將 20ml 新鮮檸檬汁隔籽倒入高杯，加入 1 茶匙（5ml）阿洛酮糖漿拌勻。' }
+      },
+      note: '阿洛酮糖漿減至 1 茶匙（5ml）'
     },
     ingredients: ['illy 中焙咖啡豆', '無糖梳打水', '新鮮檸檬', '清淨園低卡阿洛酮糖漿', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍無糖梳打水 160ml', '新鮮檸檬汁 20ml（約半個檸檬）＋1 片裝飾', '清淨園低卡阿洛酮糖漿 1.5 湯匙', '大粒冰塊 6 粒'],
@@ -197,7 +229,13 @@ export const BF_RECIPES = [
     kcal: 90, protein: 0, carbs: 23, fat: 0, sugar: 22, caffeine: 115,
     liteSwap: {
       name: '無糖可樂冷萃 (Zero Coffee Cola)', kcal: 6, protein: 0, sugar: 0,
-      replacements: [['可樂', '無糖可樂']]
+      replacements: [['可樂', '無糖可樂']],
+      steps: '檸檬片加冰放入高杯，倒入 160ml 無糖可樂，沿冰面萃取 Cold Brew。',
+      guide: {
+        2: { title: '沿杯壁倒入無糖可樂', detail: '慢慢倒入 160ml 雪凍無糖可樂，等泡沫稍為穩定先加咖啡。' },
+        4: { title: '輕攪享用', detail: '無糖可樂遇上咖啡會起泡，輕攪半圈就可以飲。' }
+      },
+      tips: '先放冰同檸檬，倒汽水時留意泡沫高度，預留足夠空間俾冷萃。'
     },
     ingredients: ['illy 中焙咖啡豆', '可樂', '新鮮檸檬', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍可樂 160ml', '新鮮檸檬 1–2 片（可擠少許汁）', '大粒冰塊 6 粒'],
@@ -337,7 +375,12 @@ export const BF_RECIPES = [
     liteSwap: {
       name: '低卡薄荷可可奶蓋摩卡', kcal: 105, protein: 7, sugar: 4,
       replacements: [['好時朱古力醬', '無糖可可粉']],
-      addIng: ['清淨園低卡阿洛酮糖漿']
+      addIng: ['清淨園低卡阿洛酮糖漿'],
+      portionOverrides: { '無糖可可粉': '1 茶匙（約 3g）', '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '熱 Espresso 拌勻無糖可可粉、阿洛酮糖漿同無糖薄荷糖漿，加冰再打入凍奶泡。',
+      guide: {
+        1: { title: '拌薄荷可可咖啡底', detail: '杯內篩入 1 茶匙無糖可可粉，加入 1 茶匙阿洛酮糖漿同 1–1.5 茶匙無糖薄荷糖漿。分次加入 1 份熱 Espresso，拌至冇粉粒。' }
+      }
     },
     ingredients: ['illy 中焙咖啡豆', '好時朱古力醬', '無糖薄荷糖漿', '全脂鮮奶', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（約 40ml）', '好時朱古力醬 15g（約 1 湯匙）', '無糖薄荷糖漿 1–1.5 茶匙（約 5–7ml）', '全脂鮮奶 140ml（入 Cool 凍奶壺）', '大粒冰塊 5–6 粒'],
@@ -356,7 +399,15 @@ export const BF_RECIPES = [
     kcal: 175, protein: 4, carbs: 23, fat: 7, sugar: 13, caffeine: 85,
     liteSwap: {
       name: '低卡海鹽可可燕麥凍拿鐵', kcal: 125, protein: 4, sugar: 5,
-      replacements: [['焦糖糖漿', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['焦糖糖漿', '清淨園低卡阿洛酮糖漿']],
+      portionOverrides: { '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '無糖可可粉同阿洛酮糖漿用熱 Espresso 拌勻，加冰，打入燕麥凍奶泡再撒海鹽。',
+      guide: {
+        1: { title: '拌勻粉同糖漿', detail: '高杯內篩入 1 茶匙無糖可可粉，加入 1 茶匙阿洛酮糖漿輕拌。' },
+        2: { title: '分次加入熱 Espresso', detail: '先加入少量熱 Espresso 拌成糊，再倒入餘下咖啡攪勻，全杯共用 1 份 Espresso。' },
+        4: { title: '撒海鹽同清洗奶壺', detail: '奶泡面撒 1 小撮海鹽，用完奶壺即按 Clean 清洗。' }
+      },
+      tips: '先拌好可可底再加冰，海鹽留到最後先撒喺奶泡上。'
     },
     ingredients: ['illy 中焙咖啡豆', '無糖可可粉', '焦糖糖漿', 'Oatly 咖啡師燕麥奶', '海鹽', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（約 40ml）', '無糖可可粉 1 茶匙（約 3g）', '焦糖糖漿 1.5 湯匙（約 15ml）', 'Oatly 咖啡師燕麥奶 150ml（入 Cool 凍奶壺）', '海鹽 1 小撮', '大粒冰塊 5–6 粒'],
@@ -419,7 +470,14 @@ export const BF_RECIPES = [
     device: 'Cold Brew 冷萃模式', usesMilkCarafe: false,
     kcal: 72, protein: 0, carbs: 18, fat: 0, sugar: 16, caffeine: 95,
     liteSwap: {
-      name: '微甜蘋果青檸梳打冷萃', kcal: 42, protein: 0, sugar: 9
+      name: '微甜蘋果青檸梳打冷萃', kcal: 42, protein: 0, sugar: 9,
+      portionOverrides: { 'Appletiser 有氣蘋果汁': '50ml（雪凍）', '無糖梳打水': '120ml（雪凍）' },
+      steps: '青檸冰杯內倒入 50ml Appletiser 有氣蘋果汁同 120ml 無糖梳打水，再萃取 Cold Brew。',
+      guide: {
+        2: { title: '減少果汁，補回梳打水', detail: '沿杯壁倒入 50ml 冰凍 Appletiser 有氣蘋果汁，再加 120ml 無糖梳打水，留位俾冷萃。' }
+      },
+      tips: '果汁同梳打水合共 170ml。先榨青檸汁再加冰，汽水就唔易走氣。',
+      note: '果汁減至 50ml，無糖梳打水增至 120ml'
     },
     ingredients: ['illy 中焙咖啡豆', 'Appletiser 有氣蘋果汁', '無糖梳打水', '新鮮青檸', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', 'Appletiser 有氣蘋果汁 100ml', '無糖梳打水 70ml', '新鮮青檸 1/4 個（榨汁）＋1 片裝飾', '大粒冰塊 6 粒'],
@@ -438,7 +496,12 @@ export const BF_RECIPES = [
     kcal: 88, protein: 0, carbs: 22, fat: 0, sugar: 21, caffeine: 95,
     liteSwap: {
       name: '無糖薑汁汽水冷萃特調', kcal: 6, protein: 0, sugar: 0,
-      replacements: [['薑汁汽水', '無糖薑汁汽水']]
+      replacements: [['薑汁汽水', '無糖薑汁汽水']],
+      steps: '高杯放冰同檸檬片，慢慢倒入 170ml 無糖薑汁汽水，沿冰面萃取 Cold Brew。',
+      guide: {
+        2: { title: '沿杯邊倒入無糖薑汁汽水', detail: '將 170ml 冰凍無糖薑汁汽水慢慢倒入高杯，唔好倒入機身水箱。' }
+      },
+      tips: '用雪凍嘅汽水配大粒冰塊，輕攪就夠。'
     },
     ingredients: ['illy 中焙咖啡豆', '薑汁汽水', '新鮮檸檬', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍薑汁汽水 (Ginger Ale) 170ml', '新鮮檸檬 1–2 片', '大粒冰塊 6 粒'],
@@ -472,7 +535,13 @@ export const BF_RECIPES = [
     kcal: 80, protein: 0, carbs: 20, fat: 0, sugar: 18, caffeine: 140,
     liteSwap: {
       name: '阿洛酮糖青檸湯力雙份冷萃', kcal: 55, protein: 0, sugar: 12,
-      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['蜜糖', '清淨園低卡阿洛酮糖漿']],
+      portionOverrides: { '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '青檸汁拌 1 茶匙阿洛酮糖漿，加冰同湯力水，面頭淋特濃冷萃。',
+      guide: {
+        1: { title: '拌勻青檸糖漿底', detail: '半個青檸留 1 片裝飾，其餘榨汁入杯，加 1 茶匙阿洛酮糖漿拌勻。' }
+      },
+      tips: '湯力水本身有甜味，先將青檸汁同糖漿拌勻，最後先慢慢倒入湯力水。'
     },
     ingredients: ['illy 中焙咖啡豆', '湯力水', '新鮮青檸', '蜜糖', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 Cold Brew 冷萃加濃（約 110ml，或 Cold Brew ＋ 半份濃縮）', '冰凍湯力水 160ml', '新鮮青檸 1/2 個（榨汁＋1 片）', '蜜糖 1 茶匙（約 7g）', '大粒冰塊 6 粒'],
@@ -552,7 +621,13 @@ export const BF_RECIPES = [
     liteSwap: {
       name: '低卡肉桂可可燕麥凍摩卡', kcal: 120, protein: 4, sugar: 5,
       replacements: [['好時朱古力醬', '無糖可可粉']],
-      addIng: ['清淨園低卡阿洛酮糖漿']
+      addIng: ['清淨園低卡阿洛酮糖漿'],
+      portionOverrides: { '無糖可可粉': '1 茶匙（約 3g）', '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '用熱 Espresso 拌勻無糖可可粉、阿洛酮糖漿同一半玉桂粉，加冰打入燕麥奶泡，撒餘下玉桂粉。',
+      guide: {
+        1: { title: '調玉桂可可底', detail: '杯內篩入 1 茶匙無糖可可粉同一半玉桂粉，加入 1 茶匙阿洛酮糖漿拌勻。' },
+        2: { title: '用熱 Espresso 拌至順滑', detail: '將 1 份熱 Espresso 分次倒入杯內，邊倒邊攪，至杯底冇乾粉。' }
+      }
     },
     ingredients: ['illy 中焙咖啡豆', '好時朱古力醬', '玉桂粉', 'Oatly 咖啡師燕麥奶', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（約 40ml）', '好時朱古力醬 15g', '玉桂粉 1/4 茶匙', 'Oatly 咖啡師燕麥奶 150ml（入 Cool 凍奶壺）', '大粒冰塊 5–6 粒'],
@@ -572,7 +647,13 @@ export const BF_RECIPES = [
     liteSwap: {
       name: '低卡可可港式鴛鴦冷萃', kcal: 115, protein: 6, sugar: 4,
       replacements: [['好時朱古力醬', '無糖可可粉']],
-      addIng: ['清淨園低卡阿洛酮糖漿']
+      addIng: ['清淨園低卡阿洛酮糖漿'],
+      portionOverrides: { '無糖可可粉': '1 茶匙（約 3g）', '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）', 'illy 中焙咖啡豆': '1 份 Cold Brew（約 70ml）' },
+      steps: '用 35ml 熱水打勻紅茶粉、無糖可可粉同阿洛酮糖漿，加淡奶同冰，再萃取 Cold Brew 同打凍奶泡。',
+      guide: {
+        1: { title: '用熱水打勻茶粉同可可粉', detail: '高杯內加 2g 無糖錫蘭紅茶粉、1 茶匙無糖可可粉同 1 茶匙阿洛酮糖漿，分次倒入 35ml 熱水，用攪拌棒打勻。' },
+        3: { title: '萃取冷萃再打凍奶泡', detail: '萃取約 70ml Cold Brew 落冰面，再用 Cool 凍奶壺打入全脂鮮奶泡。' }
+      }
     },
     ingredients: ['illy 中焙咖啡豆', '無糖錫蘭紅茶粉', '好時朱古力醬', '淡奶', '全脂鮮奶', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（溶底）或 Cold Brew（約 70ml）', '無糖錫蘭紅茶粉 2g＋熱水 35ml', '好時朱古力醬 15g', '黑白淡奶 20ml', '全脂鮮奶 110ml（入 Cool 凍奶壺）', '大粒冰塊 5 粒'],
@@ -606,7 +687,14 @@ export const BF_RECIPES = [
     kcal: 205, protein: 7, carbs: 20, fat: 11, sugar: 14, caffeine: 85,
     liteSwap: {
       name: '低卡阿洛酮糖芝士奶蓋摩卡', kcal: 155, protein: 7, sugar: 5,
-      replacements: [['焦糖糖漿', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['焦糖糖漿', '清淨園低卡阿洛酮糖漿']],
+      portionOverrides: { '清淨園低卡阿洛酮糖漿': '1.5 茶匙（奶蓋半茶匙，杯底 1 茶匙）', '忌廉芝士': '18g（軟化）', '全脂鮮奶': '130ml（奶蓋 20ml，凍奶壺 110ml）' },
+      steps: '半茶匙阿洛酮糖漿打芝士奶蓋，另 1 茶匙同無糖可可粉用熱 Espresso 拌勻，加冰打入凍奶，再鋪奶蓋。',
+      guide: {
+        1: { title: '小碗打芝士奶蓋', detail: '將 18g 軟化忌廉芝士、20ml 鮮奶同半茶匙阿洛酮糖漿放入小碗，用攪拌棒打至順滑，唔好倒入奶壺。' },
+        2: { title: '拌可可咖啡底', detail: '杯內篩入 1 茶匙無糖可可粉，加入餘下 1 茶匙阿洛酮糖漿，再分次加入 1 份熱 Espresso 拌勻。' }
+      },
+      tips: '先量好全杯用嘅 1.5 茶匙糖漿，分開奶蓋同杯底兩份，避免重複加入。'
     },
     ingredients: ['illy 中焙咖啡豆', '焦糖糖漿', '無糖可可粉', '忌廉芝士', '全脂鮮奶', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份熱 Espresso（約 40ml）', '無糖可可粉 1 茶匙', '焦糖糖漿 1 湯匙（約 15ml）', '忌廉芝士 18g（軟化）＋鮮奶 20ml（小碗打奶蓋）', '全脂鮮奶 110ml（入 Cool 凍奶壺）', '大粒冰塊 5 粒'],
@@ -715,7 +803,14 @@ export const BF_RECIPES = [
     kcal: 92, protein: 0, carbs: 23, fat: 0, sugar: 22, caffeine: 95,
     liteSwap: {
       name: '無糖忌廉梳打冷萃特調', kcal: 8, protein: 0, sugar: 0,
-      replacements: [['忌廉梳打', '無糖忌廉梳打']]
+      replacements: [['忌廉梳打', '無糖忌廉梳打']],
+      portionOverrides: { '無糖忌廉梳打': '170ml（雪凍）' },
+      steps: '高杯加冰，倒入 170ml 無糖忌廉梳打，再喺冰面萃取 Cold Brew。',
+      guide: {
+        1: { title: '高杯加冰', detail: '高杯內放入 6 粒大冰塊，預先雪凍無糖忌廉梳打。' },
+        2: { title: '慢倒無糖忌廉梳打', detail: '傾斜杯身，將 170ml 無糖忌廉梳打沿杯邊慢慢倒入，留位俾冷萃。' }
+      },
+      tips: '咖啡落冰面可以減少起泡，飲用前先輕攪。'
     },
     ingredients: ['illy 中焙咖啡豆', '忌廉梳打', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 1 份 Cold Brew 冷萃（約 100ml）', '冰凍玉泉忌廉梳打 170ml', '大粒冰塊 6 粒'],
@@ -809,7 +904,15 @@ export const BF_RECIPES = [
     kcal: 68, protein: 0, carbs: 17, fat: 0, sugar: 14, caffeine: 140,
     liteSwap: {
       name: '阿洛酮糖青檸梳打雙份冷萃', kcal: 14, protein: 0, sugar: 0,
-      replacements: [['桂花蜜', '清淨園低卡阿洛酮糖漿']]
+      replacements: [['桂花蜜', '清淨園低卡阿洛酮糖漿']],
+      portionOverrides: { '清淨園低卡阿洛酮糖漿': '1 茶匙（5ml）' },
+      steps: '青檸汁拌 1 茶匙阿洛酮糖漿，加冰同無糖梳打水，再萃取特濃 Cold Brew。',
+      guide: {
+        1: { title: '拌青檸糖漿底', detail: '半個青檸留 1 片裝飾，其餘榨汁入高杯，加入 1 茶匙阿洛酮糖漿攪勻。' },
+        3: { title: '沿杯邊加梳打水', detail: '慢慢倒入 155ml 雪凍無糖梳打水，預留空間俾冷萃。' },
+        4: { title: '萃取特濃冷萃', detail: '選擇 Cold Brew 濃味段數，沿冰面萃取約 110ml 咖啡，輕攪即成。' }
+      },
+      tips: '沿杯口輕抹青檸皮，可以增加清新香氣。'
     },
     ingredients: ['illy 中焙咖啡豆', '桂花蜜', '新鮮青檸', '無糖梳打水', '大粒冰塊'],
     portions: ['illy 中焙咖啡豆 Cold Brew 加濃冷萃（約 110ml）', '桂花蜜 1 湯匙（約 15g）', '新鮮青檸 1/2 個（榨汁＋1 片裝飾）', '冰凍無糖梳打水 155ml', '大粒冰塊 6 粒'],
